@@ -12,6 +12,7 @@ It is plain HTML and CSS with no build step and no JavaScript. GitHub Pages serv
 - `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones.
 - `assets/fonts/`: Archivo (variable), under the SIL Open Font License in `OFL.txt`.
 - `assets/og.png`: the preview image used when the link is shared.
+- `assets/logos/`: the logos shown beside each Experience row. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners and are used only to show where the work or study took place.
 
 ## Preview locally
 

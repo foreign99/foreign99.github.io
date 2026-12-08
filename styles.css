@@ -130,6 +130,38 @@ a:hover {
   top: 0.75rem;
 }
 
+/* A line along the top edge that fills as the page is read, blue to green like the chart.
+   It is decoration, so it only exists where it can follow the scroll position. */
+.progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
+      height: 3px;
+      background: linear-gradient(90deg, var(--actual), var(--forecast));
+      pointer-events: none;
+      transform-origin: 0 50%;
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Header */
 
 .site-header-row {
@@ -141,12 +173,37 @@ a:hover {
   padding-block: 1.5rem;
 }
 
+/* The name is underlined like the chart: a solid blue run, then a dotted green one. */
 .brand {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.4rem;
   font-stretch: 125%;
-  font-weight: 700;
-  font-size: var(--step-1);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-decoration: none;
+}
+
+.brand::before,
+.brand::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+}
+
+.brand::before {
+  left: 0;
+  width: 73.4%;
+  border-top: 3px solid var(--actual);
+  transform-origin: left center;
+}
+
+.brand::after {
+  left: 77%;
+  right: 0;
+  border-top: 3px dotted var(--forecast);
 }
 
 .nav-list {
@@ -155,16 +212,17 @@ a:hover {
   gap: 0.25rem clamp(0.9rem, 3vw, 1.5rem);
 }
 
+/* The underline is a background so it can grow from the left when a link is pointed at. */
 .nav-list a {
   display: inline-block;
   padding-block: 0.35rem;
+  background: linear-gradient(var(--actual), var(--actual)) no-repeat left bottom 0.2rem / 0 2px;
   font-weight: 500;
   text-decoration: none;
 }
 
 .nav-list a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 0.12em;
+  background-size: 100% 2px;
 }
 
 /* On phones the nav is one row of in-page links; LinkedIn and GitHub stay in the hero and the footer. */
@@ -688,6 +746,33 @@ a.span:hover,
     animation: draw-plot 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
   }
 
+  /* The page opens in one sequence: the name is underlined, the opening lines rise in, then the chart draws. */
+  .brand::before {
+    animation: draw-rule 0.5s cubic-bezier(0.45, 0, 0.2, 1) 0.1s both;
+  }
+
+  .brand::after {
+    animation: show-marker 0.3s ease-out 0.55s both;
+  }
+
+  .hero-statement,
+  .hero-links,
+  .hero-facts {
+    animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-links {
+    animation-delay: 0.1s;
+  }
+
+  .hero-facts {
+    animation-delay: 0.18s;
+  }
+
+  .nav-list a {
+    transition: background-size 0.2s ease-out;
+  }
+
   /* The Today line shows once the drawn line reaches it. */
   .plot > .plot-today {
     animation: show-marker 0.4s ease-out 1.25s both;
@@ -697,19 +782,19 @@ a.span:hover,
      after the chart draws and again whenever the chart is pointed at. Under five seconds, so nothing
      moves on its own for long. */
   .plot-forecast {
-    animation: march 3s linear 1.6s 1 both;
+    animation: march 2.8s linear 1.5s 1 both;
   }
 
   .plot:hover .plot-forecast {
-    animation: march-again 3s linear 1 both;
+    animation: march-again 2.8s linear 1 both;
   }
 
   .marker-forecast::after {
-    animation: pulse-ring 1s ease-out 1.7s 3;
+    animation: pulse-ring 0.9s ease-out 1.6s 3;
   }
 
   .plot:hover .marker-forecast::after {
-    animation: pulse-ring-again 1s ease-out 3;
+    animation: pulse-ring-again 0.9s ease-out 3;
   }
 
   /* A point grows a little when it is pointed at. */
@@ -769,6 +854,13 @@ a.span:hover,
   to {
     opacity: 0;
     scale: 1.7;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 0.9rem;
   }
 }
 
@@ -1065,6 +1157,17 @@ a.span:hover,
 
 .gantt {
   --gap: 2.5rem;
+  --logo-w: 4rem;
+  --logo-h: 2.75rem;
+  --logo-gap: 0.7rem;
+}
+
+@media (min-width: 30rem) {
+  .gantt {
+    --logo-w: 5rem;
+    --logo-h: 3.25rem;
+    --logo-gap: 1rem;
+  }
 }
 
 /* The year scale stays in view while the rows scroll under it. */
@@ -1102,13 +1205,34 @@ a.span:hover,
 
 .role-id {
   display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-columns: 1.5rem auto minmax(0, 1fr);
+}
+
+/* Each logo sits on a white plate, so it looks the same on the light and the dark theme. */
+.role-logo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: var(--logo-w);
+  height: var(--logo-h);
+  margin: 0.1rem var(--logo-gap) 0 0;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
+}
+
+@media (prefers-color-scheme: dark) {
+  .role-logo {
+    filter: brightness(0.92);
+  }
 }
 
 /* The disclosure arrow, drawn so it can turn. */
 .role-id::before {
   content: "";
-  grid-row: span 2;
+  grid-column: 1;
+  grid-row: 1 / span 2;
   width: 0.5rem;
   height: 0.5rem;
   margin-top: 0.5rem;
@@ -1122,14 +1246,14 @@ a.span:hover,
 }
 
 .role-title {
-  grid-column: 2;
+  grid-column: 3;
   font-size: var(--step-1);
   font-weight: 700;
   line-height: 1.25;
 }
 
 .role-org {
-  grid-column: 2;
+  grid-column: 3;
   color: var(--ink-soft);
   font-size: var(--step--1);
 }
@@ -1179,6 +1303,11 @@ a.span:hover,
 @media (min-width: 60rem) {
   .gantt-scale {
     margin-left: calc((100% - var(--gap)) * 5 / 12 + var(--gap));
+  }
+
+  /* On wide screens the text under a role lines up with its title, past the logo. */
+  .role-body {
+    padding-left: calc(1.5rem + var(--logo-w) + var(--logo-gap));
   }
 
   .role-summary {
@@ -1314,6 +1443,63 @@ a.span:hover,
   fill: currentColor;
 }
 
+/* Each stack icon takes its product's own colour, a little deeper on the light theme so it stays visible. */
+.stack-icon:has([href="#i-python"]) {
+  color: light-dark(#3776ab, #6ba4d9);
+}
+
+.stack-icon:has([href="#i-snowflake"]) {
+  color: light-dark(#1b9ad1, #29b5e8);
+}
+
+.stack-icon:has([href="#i-powerbi"]) {
+  color: light-dark(#c99a00, #f2c811);
+}
+
+.stack-icon:has([href="#i-fabric"]) {
+  color: light-dark(#0e7c66, #3cc9a5);
+}
+
+.stack-icon:has([href="#i-sap"]) {
+  color: light-dark(#0a78d1, #37b0ff);
+}
+
+.stack-icon:has([href="#i-excel"]) {
+  color: light-dark(#217346, #4cb57a);
+}
+
+.stack-icon:has([href="#i-typescript"]) {
+  color: light-dark(#3178c6, #5b9fe6);
+}
+
+.stack-icon:has([href="#i-react"]) {
+  color: light-dark(#0e9bc2, #61dafb);
+}
+
+.stack-icon:has([href="#i-rust"]) {
+  color: light-dark(#b7410e, #f0703a);
+}
+
+.stack-icon:has([href="#i-wasm"]) {
+  color: light-dark(#654ff0, #9a8bff);
+}
+
+.stack-icon:has([href="#i-fastapi"]) {
+  color: light-dark(#009688, #2cc4b4);
+}
+
+.stack-icon:has([href="#i-gemini"]) {
+  color: light-dark(#4f6fe8, #8fa8ff);
+}
+
+.stack-icon:has([href="#i-claude"]) {
+  color: light-dark(#c96442, #e08a6a);
+}
+
+.stack-icon:has([href="#i-claudecode"]) {
+  color: light-dark(#c96442, #e08a6a);
+}
+
 .sprite {
   position: absolute;
   width: 0;
@@ -1371,6 +1557,31 @@ a.span:hover,
       animation-range: entry 50% entry calc(100% + 8rem);
     }
 
+    /* Logos settle into place, screenshots are wiped in like the titles, and stack items arrive one after another. */
+    .role-logo {
+      animation: pop-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(100% + 4rem);
+    }
+
+    .shot img {
+      animation: wipe-shot linear both;
+      animation-timeline: view();
+      animation-range: entry 2rem entry 16rem;
+    }
+
+    .stack-list li {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(100% + 2rem);
+    }
+
+    @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+      .stack-list li {
+        animation-range: entry 0% entry calc(100% + 2rem + sibling-index() * 0.75rem);
+      }
+    }
+
     .ledger-row,
     .facts > div,
     .stack-group {
@@ -1391,6 +1602,29 @@ a.span:hover,
       animation-timeline: view();
       animation-range: entry 0% entry calc(100% + 9rem);
     }
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes wipe-shot {
+  from {
+    clip-path: inset(0 100% 0 0 round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: -0.75rem 0;
   }
 }
 
