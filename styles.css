@@ -110,10 +110,11 @@ a:hover {
   border-radius: 2px;
 }
 
+/* The side padding never sits under a notch or rounded corner when a phone is held sideways. */
 .wrap {
   max-width: 90rem;
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 .skip-link {
@@ -221,8 +222,10 @@ a:hover {
   text-decoration: none;
 }
 
-.nav-list a:hover {
-  background-size: 100% 2px;
+@media (hover: hover) {
+  .nav-list a:hover {
+    background-size: 100% 2px;
+  }
 }
 
 /* On phones the nav is one row of in-page links; LinkedIn and GitHub stay in the hero and the footer. */
@@ -235,10 +238,10 @@ a:hover {
     width: 100%;
   }
 
+  /* One row at the usual text size. With larger system text the links wrap onto a second row. */
   .nav-list {
-    flex-wrap: nowrap;
     justify-content: space-between;
-    gap: 0;
+    gap: 0 0.25rem;
   }
 
   .nav-extra {
@@ -455,9 +458,14 @@ a:hover {
   font-weight: 700;
 }
 
-.marker:hover .count,
 .marker:focus-visible .count {
   color: inherit;
+}
+
+@media (hover: hover) {
+  .marker:hover .count {
+    color: inherit;
+  }
 }
 
 .marker-num {
@@ -508,10 +516,16 @@ a:hover {
   border-radius: 50%;
 }
 
-.marker:hover .marker-label,
 .marker:focus-visible .marker-label {
   background: var(--ink);
   color: var(--paper);
+}
+
+@media (hover: hover) {
+  .marker:hover .marker-label {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 /* Lanes under the plot: study and work, on the same time axis */
@@ -573,10 +587,12 @@ a:hover {
   cursor: pointer;
 }
 
-a.span:hover,
-.span-secret:hover {
-  border-color: var(--actual);
-  background: var(--actual);
+@media (hover: hover) {
+  a.span:hover,
+  .span-secret:hover {
+    border-color: var(--actual);
+    background: var(--actual);
+  }
 }
 
 .milestone {
@@ -663,9 +679,11 @@ a.span:hover,
   cursor: pointer;
 }
 
-.secret-close:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .secret-close:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 @supports selector(:popover-open) {
@@ -785,16 +803,20 @@ a.span:hover,
     animation: march 2.8s linear 1.5s 1 both;
   }
 
-  .plot:hover .plot-forecast {
-    animation: march-again 2.8s linear 1 both;
+  @media (hover: hover) {
+    .plot:hover .plot-forecast {
+      animation: march-again 2.8s linear 1 both;
+    }
   }
 
   .marker-forecast::after {
     animation: pulse-ring 0.9s ease-out 1.6s 3;
   }
 
-  .plot:hover .marker-forecast::after {
-    animation: pulse-ring-again 0.9s ease-out 3;
+  @media (hover: hover) {
+    .plot:hover .marker-forecast::after {
+      animation: pulse-ring-again 0.9s ease-out 3;
+    }
   }
 
   /* A point grows a little when it is pointed at. */
@@ -802,9 +824,14 @@ a.span:hover,
     transition: scale 0.15s ease-out;
   }
 
-  .marker:hover::before,
   .marker:focus-visible::before {
     scale: 1.35;
+  }
+
+  @media (hover: hover) {
+    .marker:hover::before {
+      scale: 1.35;
+    }
   }
 }
 
@@ -838,22 +865,22 @@ a.span:hover,
 @keyframes pulse-ring {
   from {
     opacity: 0.8;
-    scale: 0.5;
+    scale: var(--ring-from, 0.5);
   }
   to {
     opacity: 0;
-    scale: 1.7;
+    scale: var(--ring-to, 1.7);
   }
 }
 
 @keyframes pulse-ring-again {
   from {
     opacity: 0.8;
-    scale: 0.5;
+    scale: var(--ring-from, 0.5);
   }
   to {
     opacity: 0;
-    scale: 1.7;
+    scale: var(--ring-to, 1.7);
   }
 }
 
@@ -1072,9 +1099,11 @@ a.span:hover,
   text-decoration: none;
 }
 
-.button:hover {
-  background: var(--actual);
-  color: var(--paper);
+@media (hover: hover) {
+  .button:hover {
+    background: var(--actual);
+    color: var(--paper);
+  }
 }
 
 .button,
@@ -1526,6 +1555,65 @@ a.span:hover,
 /* Inline padding makes the link taller to tap without opening up the lines. */
 .site-footer a {
   padding-block: 0.3rem;
+}
+
+/* Phones. The opening is shorter so the chart starts sooner: a narrower, smaller headline,
+   and the internship sentence is left to the Experience section just below. */
+@media (max-width: 29.99rem) {
+  .hero-statement {
+    font-stretch: 112%;
+    font-size: clamp(1.6rem, 0.9rem + 3.4vw, 1.9rem);
+  }
+
+  .hero-facts-more {
+    display: none;
+  }
+}
+
+/* Touch screens. Anything tapped with a finger is at least 44 pixels tall, and a press shows straight away. */
+@media (pointer: coarse) {
+  .brand {
+    padding-top: 0.45rem;
+  }
+
+  .nav-list a,
+  .hero-links a:not(.button),
+  .project-links a:not(.button),
+  .ledger-link a,
+  .role-more a {
+    padding-block: 0.55rem;
+  }
+
+  .lane {
+    height: 2.75rem;
+  }
+
+  .marker::after {
+    left: -1.375rem;
+    top: -1.375rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* The pulse starts from the larger tap circle, so it grows less to end at the same size. */
+  .marker-forecast::after {
+    --ring-from: 0.32;
+    --ring-to: 1.1;
+  }
+
+  .secret-close {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+}
+
+.button:active,
+.secret-close:active {
+  scale: 0.97;
+}
+
+.nav-list a:active {
+  background-size: 100% 2px;
 }
 
 /* Motion tied to scrolling. Like the chart, things are drawn from the left as they come into view:
