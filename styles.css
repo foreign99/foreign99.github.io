@@ -111,7 +111,7 @@ a:hover {
 }
 
 .wrap {
-  max-width: 78rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -195,7 +195,7 @@ a:hover {
 }
 
 .hero-statement {
-  max-width: 24ch;
+  max-width: 30ch;
   font-stretch: 125%;
   font-weight: 700;
   font-size: var(--step-3);
@@ -205,7 +205,7 @@ a:hover {
 }
 
 .hero-facts {
-  max-width: 46rem;
+  max-width: 52rem;
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
   color: var(--ink-soft);
   font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.35rem);
@@ -356,7 +356,7 @@ a:hover {
   background: var(--actual);
 }
 
-/* A larger invisible circle so the dot is easy to tap. */
+/* A larger invisible circle so the dot is easy to tap. On the forecast point it is also the ring that pulses. */
 .marker::after {
   content: "";
   position: absolute;
@@ -365,6 +365,11 @@ a:hover {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
+}
+
+.marker-forecast::after {
+  border: 2px solid var(--forecast);
+  opacity: 0;
 }
 
 .marker-forecast::before {
@@ -682,6 +687,40 @@ a.span:hover,
   .lanes {
     animation: draw-plot 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
   }
+
+  /* The Today line shows once the drawn line reaches it. */
+  .plot > .plot-today {
+    animation: show-marker 0.4s ease-out 1.25s both;
+  }
+
+  /* The forecast is the part still moving: its dots run forward and its point pulses, for a few seconds
+     after the chart draws and again whenever the chart is pointed at. Under five seconds, so nothing
+     moves on its own for long. */
+  .plot-forecast {
+    animation: march 3s linear 1.6s 1 both;
+  }
+
+  .plot:hover .plot-forecast {
+    animation: march-again 3s linear 1 both;
+  }
+
+  .marker-forecast::after {
+    animation: pulse-ring 1s ease-out 1.7s 3;
+  }
+
+  .plot:hover .marker-forecast::after {
+    animation: pulse-ring-again 1s ease-out 3;
+  }
+
+  /* A point grows a little when it is pointed at. */
+  .marker::before {
+    transition: scale 0.15s ease-out;
+  }
+
+  .marker:hover::before,
+  .marker:focus-visible::before {
+    scale: 1.35;
+  }
 }
 
 @keyframes draw-plot {
@@ -690,6 +729,46 @@ a.span:hover,
   }
   to {
     clip-path: inset(-4rem -1rem -1rem -1rem);
+  }
+}
+
+@keyframes march {
+  from {
+    stroke-dashoffset: 33;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes march-again {
+  from {
+    stroke-dashoffset: 33;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.8;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@keyframes pulse-ring-again {
+  from {
+    opacity: 0.8;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
   }
 }
 
@@ -904,6 +983,15 @@ a.span:hover,
 .button:hover {
   background: var(--actual);
   color: var(--paper);
+}
+
+.button,
+.marker-label,
+.span {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
 /* Ledger: rows of earlier work and of roles */
@@ -1252,6 +1340,85 @@ a.span:hover,
 /* Inline padding makes the link taller to tap without opening up the lines. */
 .site-footer a {
   padding-block: 0.3rem;
+}
+
+/* Motion tied to scrolling. Like the chart, things are drawn from the left as they come into view:
+   section titles wipe in and the rules above rows draw across. The hatch in "Forecast" drifts while
+   it is on screen. All of it is decoration, so browsers without scroll timelines just show the page. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .section-title {
+      animation: wipe-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(100% + 7rem);
+    }
+
+    .section-title-hatched {
+      animation:
+        wipe-in linear both,
+        drift-hatch linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry calc(100% + 7rem),
+        cover 0% cover 100%;
+    }
+
+    .section-gloss,
+    .jump {
+      animation: fade-in linear both;
+      animation-timeline: view();
+      animation-range: entry 50% entry calc(100% + 8rem);
+    }
+
+    .ledger-row,
+    .facts > div,
+    .stack-group {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    .ledger-row::before,
+    .facts > div::before,
+    .stack-group::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--ink);
+      transform-origin: left center;
+      animation: draw-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(100% + 9rem);
+    }
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em -0.1em);
+  }
+  to {
+    clip-path: inset(-0.2em -0.1em -0.2em -0.1em);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes drift-hatch {
+  to {
+    background-position: 1.6em 0;
+  }
 }
 
 /* The 404 page */
