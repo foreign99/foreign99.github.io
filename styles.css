@@ -1,0 +1,1266 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #f3f5f8;
+  --paper-raised: #ffffff;
+  --ink: #0f1b2d;
+  --ink-soft: #4a5a70;
+  --rule: #d4dbe4;
+  --grid: rgb(15 27 45 / 0.07);
+  --actual: #1d4ed8;
+  --forecast: #047857;
+  --forecast-soft: rgb(4 120 87 / 0.5);
+  --band: rgb(4 120 87 / 0.14);
+
+  --step--1: 0.9rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.35rem;
+  --step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --step-3: clamp(1.9rem, 1.1rem + 3.4vw, 3.6rem);
+  --step-h2: clamp(2rem, 1rem + 4.2vw, 4rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(3.5rem, 8vw, 6rem);
+  --measure: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1622;
+    --paper-raised: #162131;
+    --ink: #e8edf3;
+    --ink-soft: #a3b1c2;
+    --rule: #2a394d;
+    --grid: rgb(232 237 243 / 0.06);
+    --actual: #7ca9ff;
+    --forecast: #4fcb8d;
+    --forecast-soft: rgb(79 203 141 / 0.5);
+    --band: rgb(79 203 141 / 0.16);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--step-0);
+  font-size-adjust: from-font;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+figure,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--actual);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Header */
+
+.site-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.brand {
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: var(--step-1);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.9rem, 3vw, 1.5rem);
+}
+
+.nav-list a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+}
+
+/* On phones the nav is one row of in-page links; LinkedIn and GitHub stay in the hero and the footer. */
+@media (max-width: 29.99rem) {
+  .site-header-row {
+    padding-block: 1rem 0.25rem;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav-extra {
+    display: none;
+  }
+}
+
+/* Hero */
+
+.hero {
+  padding-block: clamp(2rem, 6vw, 5rem) var(--section-gap);
+}
+
+.hero-statement {
+  max-width: 24ch;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: var(--step-3);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-facts {
+  max-width: 46rem;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--ink-soft);
+  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+}
+
+/* The caption and the key sit above the chart, so the key is read before the lines. */
+.plot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.plot-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatch {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 0.8rem;
+}
+
+.swatch::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.75px) 0 auto;
+  border-top: 3.5px solid var(--actual);
+}
+
+.swatch-forecast {
+  background: var(--band);
+}
+
+.swatch-forecast::after {
+  border-top: 3.5px dotted var(--forecast);
+}
+
+.legend-actual {
+  color: var(--actual);
+}
+
+.legend-forecast {
+  color: var(--forecast);
+}
+
+.plot {
+  position: relative;
+  height: clamp(17rem, 30vw, 22rem);
+  margin-top: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  background-position: left bottom;
+}
+
+/* The data sits below a strip of headroom, so labels above the highest points stay on the paper. */
+.plot-area {
+  position: absolute;
+  inset: 2.75rem 0 0;
+}
+
+.plot-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x) * 100%);
+  border-left: 1.5px dashed var(--ink-soft);
+}
+
+.plot-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plot-lines * {
+  vector-effect: non-scaling-stroke;
+}
+
+.plot-band {
+  fill: var(--band);
+}
+
+.plot-actual {
+  fill: none;
+  stroke: var(--actual);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plot-forecast {
+  fill: none;
+  stroke: var(--forecast);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 9;
+}
+
+/* A marker sits on a point of the plot; its label hangs up and to the left of the dot. */
+.marker {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  text-decoration: none;
+}
+
+.marker::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: -0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 3px solid var(--paper);
+  background: var(--actual);
+}
+
+/* A larger invisible circle so the dot is easy to tap. */
+.marker::after {
+  content: "";
+  position: absolute;
+  left: -0.875rem;
+  top: -0.875rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+}
+
+.marker-forecast::before {
+  background: var(--paper);
+  border-color: var(--forecast);
+}
+
+.marker-label {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.7rem;
+  padding: 0.3rem 0.65rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper-raised);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.count {
+  margin-right: 0.3em;
+  color: var(--actual);
+  font-weight: 700;
+}
+
+.marker:hover .count,
+.marker:focus-visible .count {
+  color: inherit;
+}
+
+.marker-num {
+  display: none;
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.45rem;
+  color: var(--actual);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.marker-right .marker-num {
+  right: auto;
+  bottom: auto;
+  left: 0.7rem;
+  top: 0.45rem;
+}
+
+.marker-right .marker-label {
+  right: auto;
+  bottom: auto;
+  left: 0.55rem;
+  top: 0.7rem;
+}
+
+/* On narrow screens only the two newest points keep a visible label. The rest show their count, which the
+   project list repeats, and stay named for screen readers. */
+@media (max-width: 59.99rem) {
+  .marker-minor .marker-num {
+    display: block;
+  }
+
+  .marker-minor .marker-label {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.marker:focus-visible {
+  outline: 3px solid var(--actual);
+  outline-offset: 0.6rem;
+  border-radius: 50%;
+}
+
+.marker:hover .marker-label,
+.marker:focus-visible .marker-label {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Lanes under the plot: study and work, on the same time axis */
+
+.lanes {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 0.5rem 0.25rem;
+}
+
+.lanes .plot-today {
+  top: -0.5rem;
+}
+
+.lane {
+  position: relative;
+  height: 2rem;
+}
+
+.span {
+  position: absolute;
+  left: calc(var(--start) * 100%);
+  top: 0;
+  bottom: 0;
+  width: calc((var(--end) - var(--start)) * 100% - 3px);
+  min-width: 1.5rem;
+  overflow: hidden;
+  padding: 0 0.5rem;
+  text-align: left;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+  background: var(--ink-soft);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.85rem;
+  font-stretch: 92%;
+  font-weight: 600;
+  line-height: calc(2rem - 3px);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Study began before the chart does, so this bar has no left edge and fades in. */
+.span-study {
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+  color: var(--ink);
+  padding-left: 0.9rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 0.75rem);
+  mask-image: linear-gradient(90deg, transparent, #000 0.75rem);
+}
+
+/* An employer bar is drawn like a redaction bar: pressing it tells a secret. */
+.span-secret {
+  border-color: var(--ink);
+  background: var(--ink);
+  cursor: pointer;
+}
+
+a.span:hover,
+.span-secret:hover {
+  border-color: var(--actual);
+  background: var(--actual);
+}
+
+.milestone {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: -0.4rem;
+  top: calc(50% - 0.35rem);
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--paper);
+  background: var(--ink);
+  rotate: 45deg;
+}
+
+.narrow {
+  display: none;
+}
+
+@media (max-width: 59.99rem) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+
+  .span-text-wide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.lanes-hint {
+  max-width: var(--measure);
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.secret {
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 1.5rem 1.75rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.secret-title {
+  margin-bottom: 0.6rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.secret-close {
+  margin-top: 1.1rem;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secret-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@supports selector(:popover-open) {
+  .secret::backdrop {
+    background: rgb(15 27 45 / 0.4);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .secret {
+      opacity: 0;
+      scale: 0.96;
+      transition:
+        opacity 0.2s,
+        scale 0.2s,
+        overlay 0.2s allow-discrete,
+        display 0.2s allow-discrete;
+    }
+
+    .secret:popover-open {
+      opacity: 1;
+      scale: 1;
+    }
+
+    @starting-style {
+      .secret:popover-open {
+        opacity: 0;
+        scale: 0.96;
+      }
+    }
+  }
+}
+
+/* Without the Popover API the secrets are plain notes under the chart. */
+@supports not selector(:popover-open) {
+  .secret {
+    margin-top: 1rem;
+  }
+
+  .secret-close {
+    display: none;
+  }
+}
+
+.plot-ticks {
+  position: relative;
+  height: 1.6rem;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.plot-ticks > span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .plot-lines {
+    animation: draw-plot 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
+  }
+
+  /* Each marker appears as the line reaches it. */
+  .marker {
+    animation: show-marker 0.35s ease-out both;
+    animation-delay: calc(0.3s + var(--x) * 1.25s);
+  }
+
+  .marker:focus-visible {
+    animation: none;
+  }
+
+  .lanes {
+    animation: draw-plot 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
+  }
+}
+
+@keyframes draw-plot {
+  from {
+    clip-path: inset(-4rem 100% -1rem -1rem);
+  }
+  to {
+    clip-path: inset(-4rem -1rem -1rem -1rem);
+  }
+}
+
+@keyframes show-marker {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sections: every section opens with the same ruled head */
+
+.section {
+  padding-bottom: var(--section-gap);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  border-top: 2px solid var(--ink);
+}
+
+/* On phones the gloss always sits under the title, so every section head has the same shape. */
+@media (max-width: 37.49rem) {
+  .section-head {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+.section-head + .subhead,
+.jump + .subhead {
+  margin-top: 0;
+}
+
+.jump {
+  margin-block: calc(clamp(1.75rem, 4vw, 2.75rem) * -0.5) clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--ink-soft);
+}
+
+.jump a {
+  padding-block: 0.3rem;
+  color: var(--ink);
+}
+
+.section-title {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: var(--step-h2);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.section-title-actual {
+  color: var(--actual);
+}
+
+/* Hatched letters for work that is not real yet, the way a planning chart hatches forecast bars. */
+.section-title-hatched {
+  color: var(--forecast);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .section-title-hatched {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--forecast) 0 0.06em,
+      var(--forecast-soft) 0.06em 0.1em
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .section-title-hatched {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+.section-gloss {
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+
+/* A project under a subhead opens with the same rule a list row has. */
+.subhead + .project {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+
+.project-intro {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+@media (min-width: 60rem) {
+  .project-intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.project-pitch {
+  max-width: var(--measure);
+}
+
+.shot img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-raised);
+}
+
+/* A light screenshot is toned down on the dark theme so it does not outshine the text. */
+@media (prefers-color-scheme: dark) {
+  .shot-light img {
+    filter: brightness(0.86);
+  }
+}
+
+.shot figcaption {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.project-name {
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+.status::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--actual);
+  background: var(--actual);
+}
+
+.status-building::before {
+  border-color: var(--forecast);
+  background: transparent;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.facts > div {
+  padding-block: 0.9rem 1.1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  color: var(--ink-soft);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.aside {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--actual);
+  color: var(--paper);
+}
+
+/* Ledger: rows of earlier work and of roles */
+
+.subhead {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  margin-bottom: 1.25rem;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: var(--step-2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ledger-row {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid var(--ink);
+  scroll-margin-top: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .ledger-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.ledger-row p {
+  max-width: var(--measure);
+}
+
+.ledger-when,
+.ledger-tools {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.ledger-when strong {
+  display: block;
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 700;
+}
+
+.ledger-name {
+  margin-bottom: 0.35rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* The row a chart point links to shows which one it is. */
+.ledger-row:target .ledger-name {
+  color: var(--actual);
+}
+
+.ledger-link {
+  margin-top: 0.5rem;
+}
+
+/* A link that stands on its own line gets a taller target than a link inside a sentence. */
+.ledger-link a,
+.role-more a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+/* Experience: a Gantt of roles. Each row is a disclosure. */
+
+.gantt {
+  --gap: 2.5rem;
+}
+
+/* The year scale stays in view while the rows scroll under it. */
+.gantt-scale {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 1.9rem;
+  padding-top: 0.3rem;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.gantt-scale span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+}
+
+.role {
+  border-top: 1px solid var(--ink);
+}
+
+.role-summary {
+  display: grid;
+  gap: 0.6rem var(--gap);
+  padding-block: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.role-summary::-webkit-details-marker {
+  display: none;
+}
+
+.role-id {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+}
+
+/* The disclosure arrow, drawn so it can turn. */
+.role-id::before {
+  content: "";
+  grid-row: span 2;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  rotate: -45deg;
+}
+
+.role[open] .role-id::before {
+  rotate: 45deg;
+}
+
+.role-title {
+  grid-column: 2;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.role-org {
+  grid-column: 2;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.role-track {
+  position: relative;
+  align-self: center;
+  height: 1.4rem;
+  border-right: 1px solid var(--rule);
+  background-image: linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+/* Every bar is the same solid ink bar, like the employer bars under the chart. Blue stays for finished projects. */
+.role-bar {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--start) * 100%);
+  top: 0.3rem;
+  bottom: 0.3rem;
+  width: calc((var(--end) - var(--start)) * 100%);
+  border-radius: 3px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.role-milestone .role-bar {
+  top: calc(50% - 0.4rem);
+  bottom: auto;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: -0.4rem;
+  border-radius: 1px;
+  background: var(--ink);
+  rotate: 45deg;
+}
+
+.role-body {
+  max-width: 42rem;
+  padding: 0 0 1.4rem 1.5rem;
+}
+
+.role-body p + p {
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 60rem) {
+  .gantt-scale {
+    margin-left: calc((100% - var(--gap)) * 5 / 12 + var(--gap));
+  }
+
+  .role-summary {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.role::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.role:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .role-id::before {
+    transition: rotate 0.2s;
+  }
+
+  .role::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+
+  /* Each bar draws from its start date as its row scrolls into view. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .role-bar {
+      animation: draw-bar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(100% + 5rem);
+    }
+  }
+}
+
+@keyframes draw-bar {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* About */
+
+.about-grid {
+  display: grid;
+  gap: 2.25rem;
+}
+
+@media (min-width: 44rem) {
+  .about-grid {
+    grid-template-columns: 3fr 2fr;
+    gap: 2.25rem clamp(2rem, 4vw, 4rem);
+  }
+
+  .about-reach {
+    grid-row: span 2;
+  }
+}
+
+@media (min-width: 60rem) {
+  .about-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-reach {
+    grid-row: auto;
+  }
+}
+
+.about-grid h3 {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about-grid p {
+  max-width: 34rem;
+}
+
+.about-next {
+  margin-top: 1.5rem;
+}
+
+.stack-group {
+  display: grid;
+  gap: 0.6rem 2rem;
+  padding-block: 1rem 1.1rem;
+  border-top: 1px solid var(--ink);
+}
+
+@media (min-width: 60rem) {
+  .stack-group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.stack-group dt {
+  font-weight: 700;
+}
+
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+}
+
+.stack-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+/* Items without an icon get a small square where the icon would be. */
+.stack-list-plain li::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--ink-soft);
+}
+
+.stack-icon {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Footer */
+
+.site-footer {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.site-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem 2.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+/* Inline padding makes the link taller to tap without opening up the lines. */
+.site-footer a {
+  padding-block: 0.3rem;
+}
+
+/* The 404 page */
+
+.lost {
+  padding-block: clamp(4rem, 14vw, 10rem);
+}
+
+.lost p {
+  margin-top: 1.25rem;
+  font-size: var(--step-1);
+}
