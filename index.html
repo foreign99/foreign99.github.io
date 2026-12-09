@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="text-scale" content="scale" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1622" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1eee6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)" />
     <title>Arjun Singh: demand planning analyst and open-source developer</title>
     <meta
       name="description"
@@ -25,568 +25,519 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script src="assets/site.js?v=2" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Arjun Singh","url":"https://foreign99.github.io/","jobTitle":"Production and Demand Planning Analyst","worksFor":{"@type":"Organization","name":"Naturipe Farms"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Western Michigan University"},"address":{"@type":"PostalAddress","addressLocality":"Kalamazoo","addressRegion":"MI"},"sameAs":["https://www.linkedin.com/in/arjun-s-3335b71a6/","https://github.com/foreign99"]}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="progress"></div>
-
     <svg class="sprite" aria-hidden="true" focusable="false">
-      <symbol id="i-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088" /></symbol>
-      <symbol id="i-sql" viewBox="0 0 24 24"><path d="M12 2C7.58 2 4 3.34 4 5s3.58 3 8 3 8-1.34 8-3-3.58-3-8-3zM4 8v3.5c0 1.66 3.58 3 8 3s8-1.34 8-3V8c-1.6 1.3-4.6 2.1-8 2.1S5.6 9.3 4 8zm0 6.5V18c0 1.66 3.58 3 8 3s8-1.34 8-3v-3.5c-1.6 1.3-4.6 2.1-8 2.1s-6.4-.8-8-2.1z" /></symbol>
-      <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864" /></symbol>
-      <symbol id="i-powerbi" viewBox="0 0 24 24"><path d="M3 13h4.500v8H3zM9.750 8h4.500v13h-4.500zM16.500 3H21v18h-4.500z" /></symbol>
-      <symbol id="i-fabric" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM4.2 10.4 2 11.5l10 5 10-5-2.2-1.1L12 14.3zM4.2 14.9 2 16l10 5 10-5-2.2-1.1L12 18.8z" /></symbol>
-      <symbol id="i-sap" viewBox="0 0 24 24"><path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z" /></symbol>
-      <symbol id="i-excel" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.5 3h15A1.5 1.5 0 0 1 21 4.500v15a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 19.500v-15A1.500 1.500 0 0 1 4.500 3zM5 8.500v4h4v-4zm6 0v4h8v-4zm-6 6V19h4v-4.500zm6 0V19h8v-4.500z" /></symbol>
-      <symbol id="i-typescript" viewBox="0 0 24 24"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z" /></symbol>
-      <symbol id="i-react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" /></symbol>
-      <symbol id="i-rust" viewBox="0 0 24 24"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z" /></symbol>
-      <symbol id="i-wasm" viewBox="0 0 24 24"><path d="M14.745,0c0,0.042,0,0.085,0,0.129c0,1.52-1.232,2.752-2.752,2.752c-1.52,0-2.752-1.232-2.752-2.752 c0-0.045,0-0.087,0-0.129H0v24h24V0H14.745z M11.454,21.431l-1.169-5.783h-0.02l-1.264,5.783H7.39l-1.824-8.497h1.59l1.088,5.783 h0.02l1.311-5.783h1.487l1.177,5.854h0.02l1.242-5.854h1.561l-2.027,8.497H11.454z M20.209,21.431l-0.542-1.891h-2.861l-0.417,1.891 h-1.59l2.056-8.497h2.509l2.5,8.497H20.209z M17.812,15.028l-0.694,3.118h2.159l-0.796-3.118H17.812z" /></symbol>
-      <symbol id="i-fastapi" viewBox="0 0 24 24"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896" /></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></symbol>
-      <symbol id="i-gemini" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" /></symbol>
-      <symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></symbol>
-      <symbol id="i-claudecode" viewBox="0 0 24 24"><path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z" /></symbol>
+      <symbol id="a-ne" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+      <symbol id="a-se" viewBox="0 0 12 12"><path d="M3 3l6 6M9 4v5H4" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+      <symbol id="a-up" viewBox="0 0 12 12"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+      <symbol id="a-down" viewBox="0 0 12 12"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+      <symbol id="i-theme" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" /></symbol>
     </svg>
 
-        <header class="site-header">
-      <div class="wrap site-header-row">
-        <a class="brand" href="#top">Arjun Singh</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand lc" href="#top">Arjun Singh</a>
         <nav class="site-nav" aria-label="Main">
-          <ul class="nav-list">
+          <ul class="nav-inline lc" role="list">
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#actuals">Projects</a></li>
+            <li><a href="#analytics">Analytics</a></li>
+            <li><a href="#software">Software</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Résumé</a></li>
-            <li class="nav-extra"><a href="https://www.linkedin.com/in/arjun-s-3335b71a6/">LinkedIn</a></li>
-            <li class="nav-extra"><a href="https://github.com/foreign99">GitHub</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
+          <button class="icon-btn theme-btn" type="button" hidden aria-label="Switch to dark theme">
+            <svg aria-hidden="true" focusable="false"><use href="#i-theme" /></svg>
+          </button>
+          <a class="nav-resume lc" href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Résumé<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+          <button class="menu-btn lc" type="button" popovertarget="menu">Menu</button>
+          <div class="menu-panel" id="menu" popover>
+            <ul class="menu-list lc" role="list">
+              <li><a href="#experience"><span class="label">01</span>Experience</a></li>
+              <li><a href="#analytics"><span class="label">02</span>Analytics</a></li>
+              <li><a href="#software"><span class="label">03</span>Software</a></li>
+              <li><a href="#about"><span class="label">04</span>About</a></li>
+              <li><a href="#contact"><span class="label">05</span>Contact</a></li>
+            </ul>
+            <p class="menu-extra">
+              <a class="link lc" href="https://www.linkedin.com/in/arjun-s-3335b71a6/">LinkedIn<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+              <a class="link lc" href="https://github.com/foreign99">GitHub<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+            </p>
+            <button class="btn--ghost lc menu-close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+          </div>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero wrap" id="top">
-        <h1 class="hero-statement">
-          I plan berry supply and demand at Naturipe Farms, and build open-source tools that run entirely in your
-          browser.
-        </h1>
-        <p class="hero-links">
-          <a class="button" href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Read my résumé</a>
-          <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/export?format=pdf">Download it as a PDF</a>
-          <a href="https://www.linkedin.com/in/arjun-s-3335b71a6/">LinkedIn</a>
-        </p>
-        <p class="hero-facts">
-          Production and Demand Planning Analyst in Kalamazoo, Michigan. I use statistical and machine learning
-          techniques to forecast berry supply, an average of 12 million pounds of blueberries alone, and I develop
-          in-house data apps.
-          <span class="hero-facts-more">As an intern I built Snowflake, SQL and Power BI reporting at WK Kellogg Co, and Power BI
-          scorecards for more than 70 stores at SpartanNash.</span>
-          BBA in Computer Information Systems, Western Michigan University, 2024.
-        </p>
+      <section class="hero" id="top" aria-labelledby="hero-name">
+        <div class="shell hero-grid">
+          <div class="hero-main">
+            <p class="hero-status lc">Production and Demand Planning Analyst, Kalamazoo, Michigan</p>
+            <h1 class="hero-name lc" id="hero-name"><span>Arjun</span> <span>Singh</span></h1>
+            <p class="hero-lead lc">I plan berry supply and demand at Naturipe Farms, and <strong>build open-source tools that run entirely in your browser.</strong></p>
+            <p class="hero-actions">
+              <a class="btn lc" href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Read my résumé<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+              <a class="link lc" href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/export?format=pdf">Download it as a PDF<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-down" /></svg></a>
+              <a class="link lc" href="https://www.linkedin.com/in/arjun-s-3335b71a6/">LinkedIn<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+            </p>
+          </div>
 
-        <div class="plot-head">
-          <p class="plot-measure">
-            Projects finished since 2024, one point each: internship, university and personal work.<span class="narrow">
-              The numbers match the projects under Actuals.</span>
+          <div class="hero-side">
+            <h2 class="proof-title lc">Recent work</h2>
+            <ul class="proof" role="list">
+              <li>
+                <a class="proof-name" href="#experience">Naturipe Farms<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-se" /></svg></a>
+                <span class="proof-meta">since Jan 2026</span>
+                <p class="proof-what">I forecast berry supply with statistical and machine learning techniques.</p>
+                <p class="proof-how">An average of 12 million pounds of blueberries alone.</p>
+              </li>
+              <li>
+                <a class="proof-name" href="#sku-tracker">WK Kellogg Co<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-se" /></svg></a>
+                <span class="proof-meta">intern, Oct 2024 to Dec 2025</span>
+                <p class="proof-what">I built the National SKU Tracker that sales leaders used to find slow sellers.</p>
+                <p class="proof-how">Power BI on SQL and Snowflake data.</p>
+              </li>
+              <li>
+                <a class="proof-name" href="#pdf-libre">PDF Libre<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-se" /></svg></a>
+                <span class="proof-meta">live, version 1.1</span>
+                <p class="proof-what">A PDF editor that runs in a browser tab.</p>
+                <p class="proof-how">Nothing is uploaded. No account and no paywall.</p>
+              </li>
+              <li>
+                <a class="proof-name" href="#gto-libre">GTO Libre<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-se" /></svg></a>
+                <span class="proof-meta">in development</span>
+                <p class="proof-what">A free poker study tool for beginners.</p>
+                <p class="proof-how">River spots are solved live in WebAssembly.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="trace" aria-hidden="true">
+            <span class="label trace-today">Today</span>
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false">
+              <polygon class="t-cone" points="700,56 1000,0 1000,64" />
+              <line class="t-now" x1="700" y1="0" x2="700" y2="200" />
+              <polyline class="t-actual" points="0,176 150,150 260,128 430,104 520,78 700,56" />
+              <polyline class="t-forecast" points="700,56 1000,18" />
+              <path class="t-dots" d="M150 150h0.01M260 128h0.01M430 104h0.01M520 78h0.01M700 56h0.01" />
+              <path class="t-open" d="M880 33h0.01" />
+              <path class="t-open-in" d="M880 33h0.01" />
+            </svg>
+            <p class="trace-key"><span class="label key key-solid">Finished work</span><span class="label key key-dash">In progress</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="experience" aria-labelledby="experience-title">
+        <div class="shell">
+          <header class="sec-head">
+            <p class="label sheet-no" aria-hidden="true">01 / 06</p>
+            <h2 class="display lc" id="experience-title">Experience</h2>
+            <aside class="note" aria-label="A note on numbers">
+              <p><strong>Shh.</strong> I keep most Kellogg and Naturipe numbers off this page. The results I can share are on my <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">résumé</a>.</p>
+            </aside>
+          </header>
+
+          <ol class="xp" role="list">
+            <li class="xp-row" data-reveal>
+              <img class="xp-logo" src="assets/logos/naturipe.webp" width="196" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="xp-head">
+                <h3 class="xp-org">Naturipe Farms</h3>
+                <p class="xp-role">Production and Demand Planning Analyst</p>
+              </div>
+              <p class="xp-meta label"><span>Jan 2026 to now</span><span>Kalamazoo, Michigan</span></p>
+              <div class="xp-body">
+                <ul class="xp-points">
+                  <li>I build short-term and long-term demand and supply plans for berry categories across growing regions in North and South America, and work them out with grower partners so harvest projections line up with production.</li>
+                  <li>I use statistical and machine learning techniques to forecast industry-wide berry supply, and measure the error as MAPE. For blueberries alone, I forecast an average of 12 million pounds.</li>
+                  <li>I develop in-house data apps. The forecasting tool I built brings industry data into one place and runs several forecasting methods side by side, which shortened the weekly forecasting run.</li>
+                  <li>I lead AI integration and automation in the product management team, replacing recurring weekly Excel work with automated runs.</li>
+                </ul>
+                <p><a class="link" href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">The results I can share are on my résumé<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></p>
+              </div>
+            </li>
+
+            <li class="xp-row" data-reveal>
+              <img class="xp-logo xp-logo--wide" src="assets/logos/wk-kellogg.webp" width="360" height="78" alt="" loading="lazy" decoding="async" />
+              <div class="xp-head">
+                <h3 class="xp-org">WK Kellogg Co</h3>
+                <p class="xp-role">Data Analyst Intern, Category Strategy</p>
+              </div>
+              <p class="xp-meta label"><span>Oct 2024 to Dec 2025</span></p>
+              <div class="xp-body">
+                <ul class="xp-points">
+                  <li>I built the <a href="#sku-tracker">National SKU Tracker</a>, a dashboard sales leaders used to find slow sellers and watch inventory risk, along with a digital shelf scorecard and Power BI dashboards on product performance and out-of-stock risk.</li>
+                  <li>I replaced manual reports with Snowflake data models and automated SQL pipelines for category and commercial teams.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="xp-row" data-reveal>
+              <img class="xp-logo" src="assets/logos/wmu.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="xp-head">
+                <h3 class="xp-org">Western Michigan University</h3>
+                <p class="xp-role">BBA, Computer Information Systems</p>
+              </div>
+              <p class="xp-meta label"><span>Graduated Dec 2024</span></p>
+              <div class="xp-body">
+                <p>Analytics focus, with a minor in Business Administration. Haworth College of Business.</p>
+              </div>
+            </li>
+
+            <li class="xp-row" data-reveal>
+              <img class="xp-logo" src="assets/logos/spartannash.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="xp-head">
+                <h3 class="xp-org">SpartanNash</h3>
+                <p class="xp-role">Category Reporting Intern</p>
+              </div>
+              <p class="xp-meta label"><span>May to Aug 2024</span></p>
+              <div class="xp-body">
+                <ul class="xp-points">
+                  <li>I built Power BI scorecards for more than 70 stores and analyzed promotions, sales lift and margin.</li>
+                  <li>I led a process improvement pilot in three stores: shrink fell 15 percent, 30 percent of lost revenue was recovered and category sales rose 2 percent.</li>
+                  <li>Separately, I led a <a href="#shrink-capstone">fresh shrink capstone</a> that was chosen as one of the top 10 projects.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="xp-row" data-reveal>
+              <img class="xp-logo" src="assets/logos/wmu.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="xp-head">
+                <h3 class="xp-org">Western Michigan University</h3>
+                <p class="xp-role">Undergraduate Research Assistant</p>
+              </div>
+              <p class="xp-meta label"><span>Jan to May 2024</span></p>
+              <div class="xp-body">
+                <p>I researched how major sponsorship changes affected the valuations of English Premier League clubs from 1992 to 2023, and contributed to the research paper.</p>
+              </div>
+            </li>
+
+            <li class="xp-row" data-reveal>
+              <img class="xp-logo" src="assets/logos/wmu.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
+              <div class="xp-head">
+                <h3 class="xp-org">Western Michigan University</h3>
+                <p class="xp-role">Campus roles</p>
+              </div>
+              <p class="xp-meta label"><span>Apr 2023 to Jan 2024</span></p>
+              <div class="xp-body">
+                <p>I was a vendor relations intern in the Office of Student Engagement and a First Year Experience co-facilitator.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec band" id="analytics" aria-labelledby="analytics-title">
+        <div class="shell">
+          <header class="sec-head">
+            <p class="label sheet-no" aria-hidden="true">02 / 06</p>
+            <h2 class="display lc" id="analytics-title">Analytics and team projects</h2>
+            <p class="gloss lc">Four finished projects, newest first: internship, university and personal work. Open a card for what I built and the tools I used.</p>
+          </header>
+
+          <p class="strip label"><span>Showing 4</span><span>Newest first</span></p>
+
+          <div class="cards">
+            <article class="card" id="sku-tracker" data-reveal>
+              <header class="card-head">
+                <p class="card-meta"><span class="card-no">01</span><span>WK Kellogg Co / Data Analyst Intern, Category Strategy</span></p>
+                <p class="card-status"><span class="badge badge--done">Finished</span><span class="label">Oct 2024 to Dec 2025</span></p>
+                <h3 class="card-title lc">National SKU Tracker</h3>
+                <p class="card-lede">A dashboard that tracks how each product sells by geography.</p>
+              </header>
+              <details class="disc">
+                <summary><span class="label">What I built</span><span class="plus" aria-hidden="true"></span></summary>
+                <div class="disc-body">
+                  <p>Sales leaders used it to find slow sellers, watch inventory risk and decide what to stock in stores and online. I built it in Power BI on SQL and Snowflake data.</p>
+                  <p class="tools"><span class="label">Tools</span> SQL, Snowflake, Power BI, Power Query</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="card" id="instacart" data-reveal>
+              <header class="card-head">
+                <p class="card-meta"><span class="card-no">02</span><span>Case study</span></p>
+                <p class="card-status"><span class="badge badge--done">Finished</span><span class="label">Sep to Oct 2025</span></p>
+                <h3 class="card-title lc"><a href="https://foreign.notion.site/Instacart-2a222b3ac96d81dcbc97c5705a065b40">Instacart customer segmentation<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></h3>
+                <p class="card-lede">An analysis of shopping baskets in Instacart order data.</p>
+              </header>
+              <details class="disc">
+                <summary><span class="label">What I built</span><span class="plus" aria-hidden="true"></span></summary>
+                <div class="disc-body">
+                  <p>I found the items bought together and the busiest shopping times, grouped customers by how they buy, and turned the results into marketing recommendations by time of day, price range, region, age and household.</p>
+                  <p><a class="link" href="https://foreign.notion.site/Instacart-2a222b3ac96d81dcbc97c5705a065b40">Read the case study<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></p>
+                  <p class="tools"><span class="label">Tools</span> Python, Excel, association rule mining, customer segmentation</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="card" id="outage-system" data-reveal>
+              <header class="card-head">
+                <p class="card-meta"><span class="card-no">03</span><span>Western Michigan University / Team project</span></p>
+                <p class="card-status"><span class="badge badge--done">Finished</span><span class="label">Aug to Dec 2024</span></p>
+                <h3 class="card-title lc">Classroom Outage Notification System</h3>
+                <p class="card-lede">A web tool for the university's Audio Visual Engineering team.</p>
+              </header>
+              <details class="disc">
+                <summary><span class="label">What I built</span><span class="plus" aria-hidden="true"></span></summary>
+                <div class="disc-body">
+                  <p>Staff pick a room and a time window, the tool pulls the live schedule from the 25Live API, and it builds a de-duplicated email list of the instructors affected. I led the team of four Computer Information Systems seniors who built it.</p>
+                  <p class="tools"><span class="label">Tools</span> 25Live API, role-based access control, agile delivery</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="card" id="shrink-capstone" data-reveal>
+              <header class="card-head">
+                <p class="card-meta"><span class="card-no">04</span><span>SpartanNash / Category Reporting Intern</span></p>
+                <p class="card-status"><span class="badge badge--done">Finished</span><span class="label">May to Aug 2024</span></p>
+                <h3 class="card-title lc">Fresh shrink capstone</h3>
+                <p class="card-lede">A capstone project I led that used void report analytics to cut shrink in the fresh department and tighten merchandising.</p>
+              </header>
+              <details class="disc">
+                <summary><span class="label">What I built</span><span class="plus" aria-hidden="true"></span></summary>
+                <div class="disc-body">
+                  <p>It was chosen as one of the top 10 projects.</p>
+                  <p class="tools"><span class="label">Tools</span> Category analysis, void report analytics, ad hoc reporting</p>
+                </div>
+              </details>
+            </article>
+          </div>
+
+          <p class="band-foot label">
+            <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview"><span>The results I can share are on my résumé</span><svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
           </p>
-          <ul class="plot-legend">
-            <li><span class="swatch swatch-actual" aria-hidden="true"></span><strong class="legend-actual">Actuals</strong> finished work</li>
-            <li><span class="swatch swatch-forecast" aria-hidden="true"></span><strong class="legend-forecast">Forecast</strong> work in progress, no date set</li>
+        </div>
+      </section>
+
+      <section class="sec" id="software" aria-labelledby="software-title">
+        <div class="shell">
+          <header class="sec-head">
+            <p class="label sheet-no" aria-hidden="true">03 / 06</p>
+            <h2 class="display lc" id="software-title">Software</h2>
+            <p class="gloss lc">Two open-source tools that run entirely in the browser. One is live, one is in development.</p>
+          </header>
+
+          <p class="strip label"><span>Showing 2</span><span>1 live / 1 in development</span></p>
+
+          <div class="projects">
+            <article class="proj">
+              <div class="proj-body" id="pdf-libre" data-reveal>
+                <span class="proj-no label">01</span>
+                <div class="proj-main">
+                  <h3 class="proj-name lc"><a href="https://foreign99.github.io/pdf-libre/">PDF Libre<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></h3>
+                  <p class="label proj-eyebrow">PDF editor in a browser tab</p>
+                  <p class="proj-status"><span class="badge badge--live">Live, version 1.1</span></p>
+                  <p class="proj-desc">A PDF editor that runs in a browser tab. Fill forms, sign, redact, add a password, compress, merge and reorder pages. Nothing is uploaded: the file stays on your device, and there is no account and no paywall.</p>
+                  <p class="proj-meta"><span>TypeScript</span><span>React</span><span>MIT</span></p>
+                  <p class="proj-links">
+                    <a class="btn lc" href="https://foreign99.github.io/pdf-libre/">Open PDF Libre<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+                    <a class="link lc" href="https://github.com/foreign99/pdf-libre">Read the source (MIT)<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+                  </p>
+                  <details class="disc">
+                    <summary><span class="label">What is inside</span><span class="plus" aria-hidden="true"></span></summary>
+                    <dl class="facts disc-body">
+                      <div><dt>Private by design</dt><dd>All PDF work happens in a Web Worker on your device. A Content Security Policy limits network requests to the site itself.</dd></div>
+                      <div><dt>Real redaction</dt><dd>Redacted pages are rebuilt as images, so the hidden text is removed, not covered.</dd></div>
+                      <div><dt>Works offline</dt><dd>After the first visit the app opens without a connection.</dd></div>
+                      <div><dt>Built with</dt><dd>TypeScript, React, pdf.js and pdf-lib. Unit tests in Vitest and browser tests in Playwright must pass before a change can merge.</dd></div>
+                    </dl>
+                  </details>
+                </div>
+              </div>
+              <figure class="plate plate--live">
+                <div class="plate-frame">
+                  <div class="plate-head label"><span>Specimen / 01</span><span>Live / TypeScript</span></div>
+                  <div class="plate-art">
+                    <picture>
+                      <source media="(max-width: 37.49rem)" srcset="assets/img/pdf-libre-phone.webp" width="660" height="600" />
+                      <img src="assets/img/pdf-libre-1600.webp" srcset="assets/img/pdf-libre-800.webp 800w, assets/img/pdf-libre-1600.webp 1600w" sizes="(min-width: 64rem) 46vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="PDF Libre with a sample form open. A toolbar offers Fill, Text, Check, Cross, Dot, Sign and Redact. A name is typed into the first field and two boxes are ticked." />
+                    </picture>
+                    <span class="stamp" aria-hidden="true"><b>Live</b> v1.1</span>
+                  </div>
+                  <figcaption class="plate-cap">PDF Libre with its built-in sample form open.</figcaption>
+                </div>
+              </figure>
+            </article>
+
+            <article class="proj">
+              <div class="proj-body" id="gto-libre" data-reveal>
+                <span class="proj-no label">02</span>
+                <div class="proj-main">
+                  <h3 class="proj-name lc"><a href="https://github.com/foreign99/open-gto">GTO Libre<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></h3>
+                  <p class="label proj-eyebrow">Free poker study tool for beginners</p>
+                  <p class="proj-status"><span class="badge badge--dev">In development</span></p>
+                  <p class="proj-desc">A free poker study tool for beginners. It shows which hands to raise from each seat at six-player and nine-player cash tables, then drills you on them as often as you like. It is for study away from the table: no overlays and no hand importers.</p>
+                  <p class="proj-meta"><span>TypeScript</span><span>React</span><span>Rust</span><span>WebAssembly</span><span>AGPL-3.0</span></p>
+                  <p class="proj-links">
+                    <a class="link lc" href="https://github.com/foreign99/open-gto">Read the source (AGPL-3.0)<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+                    <span class="aside">The repository is still named open-gto.</span>
+                  </p>
+                  <details class="disc">
+                    <summary><span class="label">What is inside</span><span class="plus" aria-hidden="true"></span></summary>
+                    <dl class="facts disc-body">
+                      <div><dt>Three modes</dt><dd>Learn the opening charts, practise them in a drill, and explore play on the flop, turn and river.</dd></div>
+                      <div><dt>Solver in the browser</dt><dd>River spots are solved live in WebAssembly, compiled from an open-source Rust solver.</dd></div>
+                      <div><dt>What is left</dt><dd>The real charts. It will not be released until they are solved, including the nine-player ones.</dd></div>
+                      <div><dt>Built with</dt><dd>TypeScript, React, Rust and WebAssembly.</dd></div>
+                    </dl>
+                  </details>
+                </div>
+              </div>
+              <figure class="plate plate--dev">
+                <div class="plate-frame">
+                  <div class="plate-head label"><span>Specimen / 02</span><span>In development / TypeScript</span></div>
+                  <div class="plate-art">
+                    <picture>
+                      <source media="(max-width: 37.49rem)" srcset="assets/img/gto-libre-phone.webp" width="680" height="690" />
+                      <img src="assets/img/gto-libre-1600.webp" srcset="assets/img/gto-libre-800.webp 800w, assets/img/gto-libre-1600.webp 1600w" sizes="(min-width: 64rem) 46vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="GTO Libre. A six-player poker table shows the share of hands raised from each seat, beside a 13 by 13 chart of starting hands with the ones the button raises in red." />
+                    </picture>
+                    <span class="stamp" aria-hidden="true"><b>In development</b></span>
+                  </div>
+                  <figcaption class="plate-cap">GTO Libre in development. The charts in this screenshot are placeholders.</figcaption>
+                </div>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec tone-2" id="numbers" aria-labelledby="numbers-title">
+        <div class="shell numbers-grid">
+          <header class="sec-head">
+            <p class="label sheet-no" aria-hidden="true">04 / 06</p>
+            <h2 class="display lc" id="numbers-title">The numbers</h2>
+            <p class="gloss lc">The few numbers I can share. Most Kellogg and Naturipe numbers stay off this page.</p>
+          </header>
+          <ul class="stats" role="list">
+            <li class="stat" data-reveal><strong class="stat-n">12M</strong><span class="label stat-l">Average pounds of blueberries I forecast, Naturipe Farms</span></li>
+            <li class="stat" data-reveal><strong class="stat-n">70+</strong><span class="label stat-l">Stores with the Power BI scorecards I built, SpartanNash</span></li>
+            <li class="stat" data-reveal><strong class="stat-n">15%</strong><span class="label stat-l">Less shrink in a three-store pilot I led, SpartanNash</span></li>
+            <li class="stat" data-reveal><strong class="stat-n">30%</strong><span class="label stat-l">Of lost revenue recovered in the same pilot</span></li>
+            <li class="stat" data-reveal><strong class="stat-n">Top 10</strong><span class="label stat-l">Fresh shrink capstone, chosen as one of the top 10 projects</span></li>
+            <li class="stat" data-reveal><strong class="stat-n">0</strong><span class="label stat-l">Files uploaded by PDF Libre. Everything stays on your device.</span></li>
           </ul>
         </div>
-        <div class="plot">
-          <span class="plot-today" style="--x: 0.734"></span>
-          <div class="plot-area">
-            <svg class="plot-lines" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <polygon class="plot-band" points="734,60 1000,-40 1000,60" />
-              <polyline class="plot-actual" points="0,290 167,244 250,198 458,152 500,106 734,60" />
-              <polyline class="plot-forecast" points="734,60 920,14 1000,-6" />
-            </svg>
-            <a class="marker marker-minor marker-right" style="--x: 0.167; --y: 81.33%" href="#shrink-capstone">
-              <span class="marker-num" aria-hidden="true">1</span>
-              <span class="marker-label"><b class="count">1</b> Fresh shrink capstone</span>
-            </a>
-            <a class="marker marker-minor" style="--x: 0.25; --y: 66%" href="#outage-system">
-              <span class="marker-num" aria-hidden="true">2</span>
-              <span class="marker-label"><b class="count">2</b> Classroom outage system</span>
-            </a>
-            <a class="marker marker-minor" style="--x: 0.458; --y: 50.67%" href="#instacart">
-              <span class="marker-num" aria-hidden="true">3</span>
-              <span class="marker-label"><b class="count">3</b> Instacart segmentation</span>
-            </a>
-            <a class="marker marker-minor" style="--x: 0.5; --y: 35.33%" href="#sku-tracker">
-              <span class="marker-num" aria-hidden="true">4</span>
-              <span class="marker-label"><b class="count">4</b> National SKU Tracker</span>
-            </a>
-            <a class="marker" style="--x: 0.734; --y: 20%" href="#pdf-libre">
-              <span class="marker-label"><b class="count">5</b> PDF Libre, live</span>
-            </a>
-            <a class="marker marker-forecast" style="--x: 0.92; --y: 4.67%" href="#forecast">
-              <span class="marker-label">GTO Libre, in progress</span>
-            </a>
-          </div>
-        </div>
-        <div class="lanes">
-          <span class="plot-today" style="--x: 0.734"></span>
-          <div class="lane">
-            <span class="span span-study" style="--start: 0; --end: 0.229">
-              <span class="wide">Western Michigan University</span><span class="narrow">WMU</span>
-            </span>
-            <span class="milestone" style="--x: 0.229"><span>Graduated<span class="wide">, BBA, December</span> 2024</span></span>
-          </div>
-          <div class="lane">
-            <a class="span" style="--start: 0.083; --end: 0.167" href="#shrink-capstone">
-              <span class="span-text-wide">SpartanNash</span>
-            </a>
-            <button class="span span-secret" type="button" popovertarget="secret-kellogg" style="--start: 0.1875; --end: 0.5">
-              <span class="wide">WK </span>Kellogg<span class="wide"> Co</span>
-            </button>
-            <button class="span span-secret" type="button" popovertarget="secret-naturipe" style="--start: 0.5; --end: 0.734">
-              Naturipe<span class="wide"> Farms</span>
-            </button>
-          </div>
-        </div>
-        <div class="plot-ticks" aria-hidden="true">
-          <span style="--x: 0">2024</span>
-          <span style="--x: 0.25">2025</span>
-          <span style="--x: 0.5">2026</span>
-          <span style="--x: 0.734"><span class="wide">Today, December 2026</span><span class="narrow">Dec 2026</span></span>
-        </div>
-        <p class="lanes-hint">
-          Shh. I keep most Kellogg and Naturipe numbers off this page. Press either bar for what I can say. The results I
-          can share are on my <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">résumé</a>.<span class="narrow">
-            The grey bar is my SpartanNash internship.</span>
-        </p>
+      </section>
 
-        <div class="secret" id="secret-kellogg" popover>
-          <p class="secret-title">Shh.</p>
-          <p>
-            I keep Kellogg numbers and internal details off this page. The piece I can show in most detail is the
-            <a href="#sku-tracker">National SKU Tracker</a>. The results I can share are on my
-            <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">résumé</a>.
-          </p>
-          <button class="secret-close" type="button" popovertarget="secret-kellogg" popovertargetaction="hide">Close</button>
-        </div>
-        <div class="secret" id="secret-naturipe" popover>
-          <p class="secret-title">Shh.</p>
-          <p>
-            I keep most Naturipe numbers and internal details off this page. What I can say: I use statistical and
-            machine learning techniques to forecast berry supply, an average of 12 million pounds of blueberries
-            alone, and I develop the in-house data apps my team uses every week. The results I can share are on my
-            <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">résumé</a>.
-          </p>
-          <button class="secret-close" type="button" popovertarget="secret-naturipe" popovertargetaction="hide">Close</button>
+      <section class="sec" id="about" aria-labelledby="about-title">
+        <div class="shell">
+          <header class="sec-head">
+            <p class="label sheet-no" aria-hidden="true">05 / 06</p>
+            <h2 class="display lc" id="about-title">About</h2>
+          </header>
+          <div class="about-grid">
+            <div class="about-main">
+              <h3 class="label">Day job</h3>
+              <p>I plan berry supply and demand at Naturipe Farms. I forecast with statistical and machine learning techniques, an average of 12 million pounds for blueberries alone. I also develop in-house data apps, including <mark>the forecasting tool my team runs each week</mark>, and replace recurring Excel work with automated runs.</p>
+              <h3 class="label">Agentic development</h3>
+              <p>On my own projects, PDF Libre and GTO Libre, I build software with AI coding agents: Gemini 4 Neon for day-to-day building, and Claude Opus 5.5 for design and review. I write the plan, decide the design and review every change. On PDF Libre, a change only reaches the main branch after lint, unit tests and browser tests pass.</p>
+              <h3 class="label">Off the clock</h3>
+              <p>I study poker, and GTO Libre is the tool I wanted for it.</p>
+              <ul class="pair" role="list">
+                <li class="stat"><strong class="stat-n">2026</strong><span class="label stat-l">At Naturipe Farms since January</span></li>
+                <li class="stat"><strong class="stat-n">2024</strong><span class="label stat-l">BBA, Computer Information Systems, Western Michigan University</span></li>
+              </ul>
+            </div>
+            <div class="about-side">
+              <h3 class="label" id="stack-title">Stack</h3>
+              <dl class="stack" aria-labelledby="stack-title">
+                <div>
+                  <dt class="label">Planning</dt>
+                  <dd><ul role="list"><li>Demand and supply planning</li><li>Time series forecasting</li><li>Machine learning</li><li>Scenario planning</li><li>In-house data app development</li></ul></dd>
+                </div>
+                <div>
+                  <dt class="label">Data</dt>
+                  <dd><ul role="list"><li>Python</li><li>SQL</li><li>Snowflake</li><li>Power BI</li><li>Microsoft Fabric</li><li>SAP Analytics Cloud</li><li>Excel</li></ul></dd>
+                </div>
+                <div>
+                  <dt class="label">Building</dt>
+                  <dd><ul role="list"><li>TypeScript</li><li>React</li><li>Rust</li><li>WebAssembly</li><li>FastAPI</li><li>GitHub</li></ul></dd>
+                </div>
+                <div>
+                  <dt class="label">AI coding agents (own projects)</dt>
+                  <dd><ul role="list"><li>Gemini 4 Neon</li><li>Claude Opus 5.5</li><li>Claude Code</li></ul></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section wrap" id="experience" aria-labelledby="experience-title">
-        <header class="section-head">
-          <h2 class="section-title" id="experience-title">Experience</h2>
-          <p class="section-gloss">Each bar is a role, placed by its dates. Open a row to read more.</p>
-        </header>
-        <div class="gantt">
-          <div class="gantt-scale" aria-hidden="true">
-            <span style="--x: 0">2023</span>
-            <span style="--x: 0.25">2024</span>
-            <span style="--x: 0.5">2025</span>
-            <span style="--x: 0.75">2026</span>
-          </div>
-          <details class="role" open style="--start: 0.75; --end: 0.984">
-            <summary class="role-summary">
-              <span class="role-id">
-                <img class="role-logo" src="assets/logos/naturipe.webp" width="196" height="176" alt="" loading="lazy" decoding="async" />
-                <span class="role-title">Production and Demand Planning Analyst</span>
-                <span class="role-org">Naturipe Farms, January 2026 to now</span>
-              </span>
-              <span class="role-track" aria-hidden="true"><span class="role-bar"></span></span>
-            </summary>
-            <div class="role-body">
-              <p>
-                I build short-term and long-term demand and supply plans for berry categories across growing regions
-                in North and South America, and work them out with grower partners so harvest projections line up with
-                production.
-              </p>
-              <p>
-                I use statistical and machine learning techniques to forecast industry-wide berry supply, and measure
-                the error as MAPE. For blueberries alone, I forecast an average of 12 million pounds. I also develop
-                in-house data apps: the forecasting tool I built brings industry data into one place and runs several
-                forecasting methods side by side, which shortened the weekly forecasting run. I lead AI
-                integration and automation in the product management team, replacing recurring weekly Excel work
-                with automated runs.
-              </p>
-              <p class="role-more"><a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">The results I can share are on my résumé</a></p>
-            </div>
-          </details>
-          <details class="role" open style="--start: 0.4375; --end: 0.75">
-            <summary class="role-summary">
-              <span class="role-id">
-                <img class="role-logo" src="assets/logos/wk-kellogg.webp" width="360" height="78" alt="" loading="lazy" decoding="async" />
-                <span class="role-title">Data Analyst Intern, Category Strategy</span>
-                <span class="role-org">WK Kellogg Co, October 2024 to December 2025</span>
-              </span>
-              <span class="role-track" aria-hidden="true"><span class="role-bar"></span></span>
-            </summary>
-            <div class="role-body">
-              <p>
-                I built the <a href="#sku-tracker">National SKU Tracker</a>, a dashboard sales leaders used to find
-                slow sellers and watch inventory risk, along with a digital shelf scorecard and Power BI dashboards on
-                product performance and out-of-stock risk. I also replaced manual reports with Snowflake data models
-                and automated SQL pipelines for category and commercial teams.
+      <section class="sec tone-2" id="contact" aria-labelledby="contact-title">
+        <div class="shell">
+          <header class="sec-head">
+            <p class="label sheet-no" aria-hidden="true">06 / 06</p>
+            <h2 class="display lc" id="contact-title">Contact</h2>
+          </header>
+          <div class="contact-grid">
+            <div class="contact-main">
+              <p class="contact-line lc">The best way to reach me is a message on LinkedIn.</p>
+              <p class="contact-row">
+                <a class="contact-link" href="https://www.linkedin.com/in/arjun-s-3335b71a6/">linkedin.com/in/arjun-s-3335b71a6<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+                <button class="btn--ghost lc copy-btn" type="button" hidden data-copy="https://www.linkedin.com/in/arjun-s-3335b71a6/">Copy link</button>
+                <span class="sr-only" role="status" id="copy-status"></span>
               </p>
             </div>
-          </details>
-          <details class="role role-milestone" style="--start: 0.479; --end: 0.479">
-            <summary class="role-summary">
-              <span class="role-id">
-                <img class="role-logo" src="assets/logos/wmu.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
-                <span class="role-title">BBA, Computer Information Systems</span>
-                <span class="role-org">Western Michigan University, graduated December 2024</span>
-              </span>
-              <span class="role-track" aria-hidden="true"><span class="role-bar"></span></span>
-            </summary>
-            <div class="role-body">
-              <p>Analytics focus, with a minor in Business Administration. Haworth College of Business.</p>
+            <div class="contact-side">
+              <h3 class="label elsewhere-title">Elsewhere</h3>
+              <ul class="elsewhere" role="list">
+                <li><a href="https://github.com/foreign99">GitHub @foreign99<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></li>
+                <li><a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Résumé<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></li>
+                <li><a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/export?format=pdf">Résumé as a PDF<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-down" /></svg></a></li>
+              </ul>
+              <p class="label muted">Both résumé links are Google Docs links and always show the latest version.</p>
+              <p class="label muted">Based in Kalamazoo, Michigan</p>
             </div>
-          </details>
-          <details class="role" open style="--start: 0.3333; --end: 0.4167">
-            <summary class="role-summary">
-              <span class="role-id">
-                <img class="role-logo" src="assets/logos/spartannash.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
-                <span class="role-title">Category Reporting Intern</span>
-                <span class="role-org">SpartanNash, May to August 2024</span>
-              </span>
-              <span class="role-track" aria-hidden="true"><span class="role-bar"></span></span>
-            </summary>
-            <div class="role-body">
-              <p>
-                I built Power BI scorecards for more than 70 stores and analyzed promotions, sales lift and margin. I
-                led a process improvement pilot in three stores: shrink fell 15 percent, 30 percent of lost revenue was
-                recovered and category sales rose 2 percent. Separately, I led a
-                <a href="#shrink-capstone">fresh shrink capstone</a> that was chosen as one of the top 10 projects.
-              </p>
-            </div>
-          </details>
-          <details class="role" style="--start: 0.25; --end: 0.3542">
-            <summary class="role-summary">
-              <span class="role-id">
-                <img class="role-logo" src="assets/logos/wmu.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
-                <span class="role-title">Undergraduate Research Assistant</span>
-                <span class="role-org">Western Michigan University, January to May 2024</span>
-              </span>
-              <span class="role-track" aria-hidden="true"><span class="role-bar"></span></span>
-            </summary>
-            <div class="role-body">
-              <p>
-                I researched how major sponsorship changes affected the valuations of English Premier League clubs
-                from 1992 to 2023, and contributed to the research paper.
-              </p>
-            </div>
-          </details>
-          <details class="role" style="--start: 0.0625; --end: 0.2708">
-            <summary class="role-summary">
-              <span class="role-id">
-                <img class="role-logo" src="assets/logos/wmu.webp" width="176" height="176" alt="" loading="lazy" decoding="async" />
-                <span class="role-title">Campus roles</span>
-                <span class="role-org">Western Michigan University, April 2023 to January 2024</span>
-              </span>
-              <span class="role-track" aria-hidden="true"><span class="role-bar"></span></span>
-            </summary>
-            <div class="role-body">
-              <p>I was a vendor relations intern in the Office of Student Engagement and a First Year Experience co-facilitator.</p>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section class="section wrap" id="actuals" aria-labelledby="actuals-title">
-        <header class="section-head">
-          <h2 class="section-title section-title-actual" id="actuals-title">Actuals</h2>
-          <p class="section-gloss">Finished work.</p>
-        </header>
-        <p class="jump">
-          In this section: <a href="#analytics">analytics and team projects</a>, then
-          <a href="#pdf-libre">PDF Libre</a>.
-        </p>
-
-        <h3 class="subhead" id="analytics">Analytics and team projects, newest first</h3>
-        <ul class="ledger">
-          <li class="ledger-row" id="sku-tracker">
-            <p class="ledger-when"><strong>WK Kellogg Co</strong> Data Analyst Intern, Category Strategy, October 2024 to December 2025</p>
-            <div>
-              <h4 class="ledger-name"><b class="count">4</b> National SKU Tracker</h4>
-              <p>
-                A dashboard that tracks how each product sells by geography. Sales leaders used it to find slow
-                sellers, watch inventory risk and decide what to stock in stores and online. I built it in Power BI on
-                SQL and Snowflake data.
-              </p>
-            </div>
-            <p class="ledger-tools">SQL, Snowflake, Power BI, Power Query</p>
-          </li>
-          <li class="ledger-row" id="instacart">
-            <p class="ledger-when"><strong>Case study</strong> September to October 2025</p>
-            <div>
-              <h4 class="ledger-name"><b class="count">3</b> Instacart customer segmentation</h4>
-              <p>
-                An analysis of shopping baskets in Instacart order data. I found the items bought together and the
-                busiest shopping times, grouped customers by how they buy, and turned the results into marketing
-                recommendations by time of day, price range, region, age and household.
-              </p>
-              <p class="ledger-link">
-                <a href="https://foreign.notion.site/Instacart-2a222b3ac96d81dcbc97c5705a065b40">Read the case study</a>
-              </p>
-            </div>
-            <p class="ledger-tools">Python, Excel, association rule mining, customer segmentation</p>
-          </li>
-          <li class="ledger-row" id="outage-system">
-            <p class="ledger-when"><strong>Western Michigan University</strong> Team project, August to December 2024</p>
-            <div>
-              <h4 class="ledger-name"><b class="count">2</b> Classroom Outage Notification System</h4>
-              <p>
-                A web tool for the university's Audio Visual Engineering team. Staff pick a room and a time window, the
-                tool pulls the live schedule from the 25Live API, and it builds a de-duplicated email list of the
-                instructors affected. I led the team of four Computer Information Systems seniors who built it.
-              </p>
-            </div>
-            <p class="ledger-tools">25Live API, role-based access control, agile delivery</p>
-          </li>
-          <li class="ledger-row" id="shrink-capstone">
-            <p class="ledger-when"><strong>SpartanNash</strong> Category Reporting Intern, May to August 2024</p>
-            <div>
-              <h4 class="ledger-name"><b class="count">1</b> Fresh shrink capstone</h4>
-              <p>
-                A capstone project I led that used void report analytics to cut shrink in the fresh department and
-                tighten merchandising. It was chosen as one of the top 10 projects.
-              </p>
-            </div>
-            <p class="ledger-tools">Category analysis, void report analytics, ad hoc reporting</p>
-          </li>
-        </ul>
-
-        <h3 class="subhead">Software</h3>
-        <article class="project" id="pdf-libre">
-          <div class="project-intro">
-            <div>
-              <h4 class="project-name"><b class="count">5</b> PDF Libre</h4>
-              <p class="status status-live">Live, version 1.1</p>
-            </div>
-            <div class="project-pitch">
-              <p>
-                A PDF editor that runs in a browser tab. Fill forms, sign, redact, add a password, compress, merge and
-                reorder pages. Nothing is uploaded: the file stays on your device, and there is no account and no
-                paywall.
-              </p>
-              <p class="project-links">
-                <a class="button" href="https://foreign99.github.io/pdf-libre/">Open PDF Libre</a>
-                <a href="https://github.com/foreign99/pdf-libre">Read the source (MIT)</a>
-              </p>
-            </div>
-          </div>
-
-          <figure class="shot shot-light">
-            <picture>
-              <source media="(max-width: 37.49rem)" srcset="assets/img/pdf-libre-phone.webp" width="660" height="600" />
-            <img
-              src="assets/img/pdf-libre-1600.webp"
-              srcset="assets/img/pdf-libre-800.webp 800w, assets/img/pdf-libre-1600.webp 1600w"
-              sizes="(min-width: 90rem) 84rem, 92vw"
-              width="1600"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-              alt="PDF Libre with a sample form open. A toolbar offers Fill, Text, Check, Cross, Dot, Sign and Redact. A name is typed into the first field and two boxes are ticked."
-            />
-            </picture>
-            <figcaption>PDF Libre with its built-in sample form open.</figcaption>
-          </figure>
-
-          <dl class="facts">
-            <div>
-              <dt>Private by design</dt>
-              <dd>All PDF work happens in a Web Worker on your device. A Content Security Policy limits network requests to the site itself.</dd>
-            </div>
-            <div>
-              <dt>Real redaction</dt>
-              <dd>Redacted pages are rebuilt as images, so the hidden text is removed, not covered.</dd>
-            </div>
-            <div>
-              <dt>Works offline</dt>
-              <dd>After the first visit the app opens without a connection.</dd>
-            </div>
-            <div>
-              <dt>Built with</dt>
-              <dd>TypeScript, React, pdf.js and pdf-lib. Unit tests in Vitest and browser tests in Playwright must pass before a change can merge.</dd>
-            </div>
-          </dl>
-        </article>
-      </section>
-
-      <section class="section wrap" id="forecast" aria-labelledby="forecast-title">
-        <header class="section-head">
-          <h2 class="section-title section-title-hatched" id="forecast-title">Forecast</h2>
-          <p class="section-gloss">Work in progress.</p>
-        </header>
-
-        <article class="project">
-          <div class="project-intro">
-            <div>
-              <h3 class="project-name">GTO Libre</h3>
-              <p class="status status-building">In development</p>
-            </div>
-            <div class="project-pitch">
-              <p>
-                A free poker study tool for beginners. It shows which hands to raise from each seat at six-player and
-                nine-player cash tables, then drills you on them as often as you like. It is for study away from the
-                table: no overlays and no hand importers.
-              </p>
-              <p class="project-links">
-                <a href="https://github.com/foreign99/open-gto">Read the source (AGPL-3.0)</a>
-                <span class="aside">The repository is still named open-gto.</span>
-              </p>
-            </div>
-          </div>
-
-          <figure class="shot">
-            <picture>
-              <source media="(max-width: 37.49rem)" srcset="assets/img/gto-libre-phone.webp" width="680" height="690" />
-            <img
-              src="assets/img/gto-libre-1600.webp"
-              srcset="assets/img/gto-libre-800.webp 800w, assets/img/gto-libre-1600.webp 1600w"
-              sizes="(min-width: 90rem) 84rem, 92vw"
-              width="1600"
-              height="1000"
-              loading="lazy"
-              alt="GTO Libre. A six-player poker table shows the share of hands raised from each seat, beside a 13 by 13 chart of starting hands with the ones the button raises in red."
-            />
-            </picture>
-            <figcaption>GTO Libre in development. The charts in this screenshot are placeholders.</figcaption>
-          </figure>
-
-          <dl class="facts">
-            <div>
-              <dt>Three modes</dt>
-              <dd>Learn the opening charts, practise them in a drill, and explore play on the flop, turn and river.</dd>
-            </div>
-            <div>
-              <dt>Solver in the browser</dt>
-              <dd>River spots are solved live in WebAssembly, compiled from an open-source Rust solver.</dd>
-            </div>
-            <div>
-              <dt>What is left</dt>
-              <dd>The real charts. It will not be released until they are solved, including the nine-player ones.</dd>
-            </div>
-            <div>
-              <dt>Built with</dt>
-              <dd>TypeScript, React, Rust and WebAssembly.</dd>
-            </div>
-          </dl>
-        </article>
-      </section>
-
-      <section class="section wrap" id="about" aria-labelledby="about-title">
-        <header class="section-head">
-          <h2 class="section-title" id="about-title">About</h2>
-        </header>
-        <div class="about-grid">
-          <div>
-            <h3>Day job</h3>
-            <p>
-              I plan berry supply and demand at Naturipe Farms. I forecast with statistical and machine learning
-              techniques, an average of 12 million pounds for blueberries alone. I also develop in-house data apps,
-              including the forecasting tool my team runs each week, and replace recurring Excel work with automated
-              runs.
-            </p>
-          </div>
-          <div class="about-reach">
-            <h3>Résumé</h3>
-            <p>
-              <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Read it online</a> or
-              <a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/export?format=pdf">download it as a PDF</a>. Both are Google Docs links and always show the latest
-              version.
-            </p>
-            <h3 class="about-next">Contact</h3>
-            <p>The best way to reach me is a <a href="https://www.linkedin.com/in/arjun-s-3335b71a6/">message on LinkedIn</a>.</p>
-          </div>
-          <div>
-            <h3>Agentic development</h3>
-            <p>
-              On my own projects, PDF Libre and GTO Libre, I build software with AI coding agents: Gemini 4 Neon for
-              day-to-day building, and
-              Claude Opus 5.5 for design and review. I write the plan, decide the design and review every change. On
-              PDF Libre, a change only reaches the main branch after lint, unit tests and browser tests pass.
-            </p>
-            <h3 class="about-next">Off the clock</h3>
-            <p>I study poker, and GTO Libre is the tool I wanted for it.</p>
           </div>
         </div>
-
-        <h3 class="subhead" id="stack-title">Stack</h3>
-        <dl class="stack" aria-labelledby="stack-title">
-          <div class="stack-group">
-            <dt>Planning</dt>
-            <dd>
-              <ul class="stack-list stack-list-plain">
-                <li>Demand and supply planning</li>
-                <li>Time series forecasting</li>
-                <li>Machine learning</li>
-                <li>Scenario planning</li>
-                <li>In-house data app development</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="stack-group">
-            <dt>Data</dt>
-            <dd>
-              <ul class="stack-list">
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-python" /></svg>Python</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-sql" /></svg>SQL</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-snowflake" /></svg>Snowflake</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-powerbi" /></svg>Power BI</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-fabric" /></svg>Microsoft Fabric</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-sap" /></svg>SAP Analytics Cloud</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-excel" /></svg>Excel</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="stack-group">
-            <dt>Building</dt>
-            <dd>
-              <ul class="stack-list">
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-typescript" /></svg>TypeScript</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-react" /></svg>React</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-rust" /></svg>Rust</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-wasm" /></svg>WebAssembly</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-fastapi" /></svg>FastAPI</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-github" /></svg>GitHub</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="stack-group">
-            <dt>AI coding agents (own projects)</dt>
-            <dd>
-              <ul class="stack-list">
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-gemini" /></svg>Gemini 4 Neon</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-claude" /></svg>Claude Opus 5.5</li>
-                <li><svg class="stack-icon" aria-hidden="true" focusable="false"><use href="#i-claudecode" /></svg>Claude Code</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap site-footer-row">
-        <p>
-          Arjun Singh. The best way to reach me is a <a href="https://www.linkedin.com/in/arjun-s-3335b71a6/">message on LinkedIn</a>. My code is on GitHub as
-          <a href="https://github.com/foreign99">@foreign99</a>.
-        </p>
-        <p>
-          This site is plain HTML and CSS.
-          <a href="https://github.com/foreign99/foreign99.github.io">Read its source</a>. Logos belong to their owners. Updated December 2026.
-        </p>
+    <footer class="site-footer night">
+      <div class="shell">
+        <p class="foot-top label"><span>Kalamazoo, Michigan / local time</span><span id="clock">Eastern Time</span></p>
+        <div class="foot-mid">
+          <div class="foot-reach">
+            <p class="label muted">Reach me</p>
+            <a class="big-link lc" href="https://www.linkedin.com/in/arjun-s-3335b71a6/">Message me on LinkedIn<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a>
+          </div>
+          <nav class="foot-nav" aria-label="Footer">
+            <div>
+              <p class="label muted">Index</p>
+              <ul role="list">
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#software">Software</a></li>
+                <li><a href="#numbers">Numbers</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="label muted">Elsewhere</p>
+              <ul role="list">
+                <li><a href="https://www.linkedin.com/in/arjun-s-3335b71a6/">LinkedIn<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></li>
+                <li><a href="https://github.com/foreign99">GitHub<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></li>
+                <li><a href="https://docs.google.com/document/d/1k5DicXaqtW9DSteOu_xk1Rw-lCAUaPRzOEDF8G4o4iM/preview">Résumé<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-ne" /></svg></a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <div class="foot-bottom label">
+          <span>© 2026 Arjun Singh</span>
+          <span>This site is plain HTML and CSS with one small script. <a href="https://github.com/foreign99/foreign99.github.io">Read its source</a>. Logos belong to their owners. Updated December 2026.</span>
+          <a class="to-top" href="#top">Top<svg class="arr" aria-hidden="true" focusable="false"><use href="#a-up" /></svg></a>
+        </div>
       </div>
     </footer>
   </body>

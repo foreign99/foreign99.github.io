@@ -2,17 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f1eee6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="noindex" />
     <title>Page not found: Arjun Singh</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=2" />
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
   </head>
   <body>
-    <main class="lost wrap">
-      <h1 class="hero-statement">There is no page at this address.</h1>
-      <p><a href="/">Go to the home page</a></p>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand lc" href="/">Arjun Singh</a>
+      </div>
+    </header>
+    <main class="lost grid-bg">
+      <div class="shell">
+        <p class="label muted">Error 404</p>
+        <h1 class="display lc">No page here</h1>
+        <p>There is no page at this address.</p>
+        <p><a class="btn lc" href="/">Go to the home page</a></p>
+      </div>
     </main>
   </body>
 </html>
