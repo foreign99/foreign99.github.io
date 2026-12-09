@@ -67,6 +67,30 @@
     });
   });
 
+  // Ticker: the list in the hero moves only when motion is welcome, and it can be paused.
+  guard(function () {
+    var ticker = document.querySelector(".ticker");
+    if (!ticker || reduce.matches) return;
+    var btn = ticker.querySelector(".ticker-btn");
+    var track = ticker.querySelector(".ticker-track");
+    var set = ticker.querySelector(".ticker-set");
+    if (!btn || !track || !set) return;
+
+    // Two hidden copies keep the strip full while the first list scrolls out.
+    for (var i = 0; i < 2; i++) {
+      var copy = set.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.removeAttribute("aria-label");
+      track.appendChild(copy);
+    }
+    ticker.classList.add("is-on");
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var paused = ticker.classList.toggle("is-paused");
+      btn.setAttribute("aria-label", paused ? "Play the moving list" : "Pause the moving list");
+    });
+  });
+
   // Specimen: on wide screens with a mouse, one preview frame follows the active project row.
   guard(function () {
     var list = document.querySelector(".projects");

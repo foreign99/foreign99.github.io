@@ -236,7 +236,7 @@ button {
 }
 
 mark {
-  background: var(--cobalt-soft);
+  background: linear-gradient(var(--cobalt-soft) 0 0) no-repeat left / 100% 100%;
   color: inherit;
   padding: 0.05em 0.2em;
   -webkit-box-decoration-break: clone;
@@ -762,7 +762,7 @@ mark {
 .hero {
   position: relative;
   overflow: clip;
-  padding-block: clamp(2.5rem, 6vw, 5rem) var(--s-7);
+  padding-block: clamp(2.5rem, 6vw, 5rem) 0;
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -797,6 +797,8 @@ mark {
 }
 
 .hero-name {
+  position: relative;
+  width: fit-content;
   margin-top: var(--s-4);
   font-size: var(--fs-hero);
   font-weight: 700;
@@ -810,7 +812,7 @@ mark {
 }
 
 .hero-lead {
-  margin-top: var(--s-5);
+  margin-top: var(--s-6);
   max-width: 28ch;
   font-size: var(--fs-lead);
   line-height: 1.35;
@@ -818,6 +820,9 @@ mark {
 }
 
 .hero-lead strong {
+  background: linear-gradient(var(--cobalt-soft) 0 0) no-repeat left bottom 0.1em / 100% 0.45em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   font-weight: 650;
   color: var(--ink);
 }
@@ -898,111 +903,245 @@ mark {
   }
 }
 
-/* trace: original actuals and forecast line */
+/* ticker: a wrapped list by default. site.js turns it into a moving strip with a pause button. */
 
-.trace {
+.ticker {
   position: relative;
-  grid-column: 1 / -1;
-  margin-top: var(--s-5);
-}
-
-.trace svg {
-  display: block;
-  width: 100%;
-  height: clamp(5.5rem, 14vw, 11.25rem);
-  overflow: visible;
-}
-
-.trace svg * {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-
-.t-actual,
-.t-forecast {
-  stroke: var(--cobalt);
-  stroke-width: 2.5px;
-}
-
-.t-forecast {
-  stroke-dasharray: 2 7;
-  stroke-linecap: round;
-}
-
-.trace .t-cone {
-  fill: var(--cobalt);
-  fill-opacity: 0.1;
-  stroke: none;
-}
-
-.t-now {
-  stroke: var(--line-strong);
-  stroke-width: 1px;
-  stroke-dasharray: 3 4;
-}
-
-.t-dots {
-  stroke: var(--cobalt);
-  stroke-width: 10px;
-  stroke-linecap: round;
-}
-
-.t-open {
-  stroke: var(--cobalt);
-  stroke-width: 13px;
-  stroke-linecap: round;
-}
-
-.t-open-in {
-  stroke: var(--paper);
-  stroke-width: 7px;
-  stroke-linecap: round;
-}
-
-.trace-today {
-  position: absolute;
-  left: 70%;
-  top: -1.4rem;
-  transform: translateX(-50%);
-  color: var(--muted);
-}
-
-.trace-key {
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-5);
-  margin-top: var(--s-3);
-  color: var(--muted);
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--line-strong);
 }
 
-.key {
-  display: inline-flex;
+.ticker-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0;
+  background: var(--paper);
+  border: 0;
+  border-right: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.ticker-btn:hover {
+  color: var(--cobalt);
+}
+
+.ticker-btn:focus-visible {
+  outline-offset: -4px;
+}
+
+.ticker-btn svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.ticker-play,
+.ticker.is-paused .ticker-pause {
+  display: none;
+}
+
+.ticker.is-paused .ticker-play {
+  display: block;
+}
+
+.ticker-view {
+  flex: 1;
+  min-width: 0;
+  max-width: calc(var(--shell-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--s-4) var(--gutter);
+}
+
+.ticker-track,
+.ticker-set {
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
 }
 
-.key::before {
+.ticker-set {
+  flex-wrap: wrap;
+  row-gap: var(--s-2);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.ticker-set li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* separators echo the page's key: a filled dot for finished, a ring for in progress */
+.ticker-set li::after {
   content: "";
-  width: 1.5rem;
-  border-top: 2px solid var(--cobalt);
+  width: 0.3em;
+  height: 0.3em;
+  margin-inline: 0.55em;
+  border: 0.07em solid var(--cobalt);
+  border-radius: 50%;
+  background: var(--cobalt);
 }
 
-.key-dash::before {
-  border-top-style: dashed;
+.ticker-set li:nth-child(even)::after {
+  background: transparent;
+}
+
+.ticker:not(.is-on) li:last-child::after {
+  display: none;
+}
+
+.ticker.is-on .ticker-view {
+  --fade: clamp(1rem, 6vw, 3rem);
+  max-width: none;
+  padding-inline: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+
+.ticker.is-on .ticker-track {
+  width: max-content;
+}
+
+.ticker.is-on .ticker-set {
+  flex: none;
+  flex-wrap: nowrap;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .trace svg {
-    animation: wipe 1.4s var(--ease) 0.2s both;
+  .ticker.is-on .ticker-track {
+    animation: ticker 75s linear infinite;
+  }
+  .ticker.is-on:hover .ticker-track,
+  .ticker.is-paused .ticker-track {
+    animation-play-state: paused;
   }
 }
 
-@keyframes wipe {
-  from {
-    clip-path: inset(-12px 100% -12px -12px);
-  }
+/* site.js keeps three copies of the list in the track, so one third is one full list */
+@keyframes ticker {
   to {
-    clip-path: inset(-12px);
+    translate: -33.3333% 0;
+  }
+}
+
+/* hero motion: the name inks in, crop marks frame it, the highlights follow */
+
+.hero-name::before {
+  --mark: 1.1rem;
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.9rem -0.6rem -0.6rem;
+  pointer-events: none;
+  background-image: linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0),
+    linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0);
+  background-repeat: no-repeat;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-size: var(--mark) 2px, 2px var(--mark), var(--mark) 2px, 2px var(--mark), var(--mark) 2px, 2px var(--mark), var(--mark) 2px, 2px var(--mark);
+}
+
+@media (min-width: 56.25rem) {
+  .hero-name::before {
+    --mark: 1.5rem;
+    inset: -1rem -1.75rem -0.75rem -1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name span {
+    animation: name-in 0.9s var(--ease) both;
+  }
+  .hero-name span + span {
+    animation-delay: 0.1s;
+  }
+  .hero-name::before {
+    animation: frame-in 0.6s var(--ease) 0.75s both;
+    transition: scale 0.3s var(--ease);
+  }
+  .hero-name:hover::before {
+    scale: 1.015 1.03;
+  }
+  .hero-status,
+  .hero-lead,
+  .hero-actions,
+  .proof-title,
+  .proof li {
+    animation: rise-in 0.7s var(--ease) var(--d, 0s) both;
+  }
+  .hero-lead {
+    --d: 0.3s;
+  }
+  .hero-actions {
+    --d: 0.4s;
+  }
+  .proof-title {
+    --d: 0.35s;
+  }
+  .proof li:nth-child(1) {
+    --d: 0.45s;
+  }
+  .proof li:nth-child(2) {
+    --d: 0.53s;
+  }
+  .proof li:nth-child(3) {
+    --d: 0.61s;
+  }
+  .proof li:nth-child(4) {
+    --d: 0.69s;
+  }
+  .hero-lead strong {
+    animation: sweep-low 0.8s var(--ease) 0.9s both;
+  }
+}
+
+/* the name stays visible from the first frame: it only rises and gains weight */
+@keyframes name-in {
+  from {
+    translate: 0 0.25em;
+    font-weight: 250;
+  }
+}
+
+@keyframes frame-in {
+  from {
+    opacity: 0;
+    scale: 0.94 0.88;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes sweep-low {
+  from {
+    background-size: 0% 0.45em;
+  }
+}
+
+/* highlights in running text are swept in as they scroll into view */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    mark {
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 35%;
+    }
   }
 }
 
@@ -2017,7 +2156,8 @@ mark {
 @media print {
   .site-header,
   .menu-panel,
-  .trace,
+  .ticker,
+  .hero-name::before,
   .theme-btn,
   .copy-btn,
   .skip-link {

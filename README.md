@@ -2,7 +2,7 @@
 
 Arjun Singh's portfolio, served by GitHub Pages at https://foreign99.github.io/.
 
-It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the hover preview under Software, reveals on scroll, the footer clock and the copy button. The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
+It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the moving list in the hero and its pause button, the hover preview under Software, reveals on scroll, the footer clock and the copy button. The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
 
 ## Files
 
@@ -33,6 +33,7 @@ Dates are written by hand. Nothing on the page is positioned by date.
 - Each January: the year in "© 2026".
 - When a role changes: the first Experience row ("to now"), the hero status line, the first "Recent work" row, the JSON-LD block in `<head>`, and the "2026 / At Naturipe Farms since January" pair in About.
 - New analytics or team project: add a card at the top of the dark band, renumber the cards, and update "Showing 4" and the word "Four" in the gloss.
+- The list under the name: edit the `<li>` items in `.ticker-set`. Without JavaScript, or when the visitor asks for reduced motion, it is a wrapped list. Otherwise `assets/site.js` copies it twice and scrolls it, with a pause button beside it.
 - New item under Lately: copy an `.into-card`, number it, and give it a one-word label. The mark is either an icon from the sprite at the top of `index.html` or a logo inside `.into-mark--logo`. Remove a card when the interest fades.
 - Photo under Lately: save a 4:3 WebP (about 1200 by 900) in `assets/img/` and add `<img class="into-photo" src="assets/img/NAME.webp" width="1200" height="900" alt="..." loading="lazy" decoding="async" />` as the last child of the card. Write alt text that says what the photo shows.
 - New section: every section header carries a sheet number such as "06 / 07". Renumber them all, and add the section to the phone menu and the footer index.
