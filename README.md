@@ -2,21 +2,22 @@
 
 Arjun Singh's portfolio, served by GitHub Pages at https://foreign99.github.io/.
 
-It is plain HTML and CSS with no build step and no JavaScript. GitHub Pages serves the `main` branch as it is.
+It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the hover preview under Software, reveals on scroll, the footer clock and the copy button. The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
 
 ## Files
 
 - `index.html`: the page.
-- `styles.css`: all styles, with light and dark colours that follow the visitor's system setting.
+- `styles.css`: all styles, light and dark. The dark colours appear twice, once for the system setting and once for the theme switch. Keep the two blocks the same.
+- `assets/site.js`: the optional extras listed above.
 - `404.html`: shown for addresses that do not exist.
 - `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones.
-- `assets/fonts/`: Archivo (variable), under the SIL Open Font License in `OFL.txt`.
+- `assets/fonts/`: Bricolage Grotesque and JetBrains Mono (latin subsets), under the SIL Open Font License. The licence texts sit beside them.
 - `assets/og.png`: the preview image used when the link is shared.
 - `assets/logos/`: the logos shown beside each Experience row. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners and are used only to show where the work or study took place.
 
 ## Preview locally
 
-The font does not load when `index.html` is opened straight from disk, so use a local server:
+The fonts do not load when `index.html` is opened straight from disk, so use a local server:
 
 ```bash
 npx http-server . -p 4392
@@ -26,10 +27,24 @@ Then open http://localhost:4392.
 
 ## Keeping it current
 
-There is no JavaScript, so dates are written by hand in `index.html`. Each month, update:
+Dates are written by hand. Nothing on the page is positioned by date.
 
-- the two `plot-today` positions and the "Today" tick under the hero chart (`--x` is months since January 2024, divided by 48);
-- the end of the first Experience bar (`--end` is months since January 2023, divided by 48);
-- "Updated" in the footer.
+- Each month: "Updated" in the footer.
+- Each January: the year in "© 2026".
+- When a role changes: the first Experience row ("to now"), the hero status line, the first "Recent work" row, the JSON-LD block in `<head>`, and the "2026 / At Naturipe Farms since January" pair in About.
+- New analytics or team project: add a card at the top of the dark band, renumber the cards, and update "Showing 4" and the word "Four" in the gloss.
+- New software project: add a `.proj` row, number it, and update "Showing 2", the "1 live / 1 in development" label and the gloss.
+- When GTO Libre is released: switch its badge, frame and stamp to the live style (solid, not dashed), link its name to the live site, and update the hero row, the gloss and the label strip. Rename links if the repository is renamed.
+- When either app's look changes: retake its three screenshots (800, 1600 and the phone crop).
+- Whenever `styles.css` or `assets/site.js` changes, bump `?v=2` in `index.html` (and `404.html` for the stylesheet) so visitors do not get new HTML with old styles.
+- Numbers: the page shows only the numbers listed under "The numbers". Most Kellogg and Naturipe numbers stay off the page on purpose. The blueberry figure is stated as an average with no time period.
 
-A new finished project needs a point on the chart line, its count in the label, and a row or section under Actuals with the same count.
+## Design
+
+The visual language is inspired by https://langersword.in/. All code, artwork and copy here are original.
+
+The page reads like a planning sheet: solid lines and borders mean finished work, dashed ones mean work in progress.
+
+## Rollback
+
+The site before the December 2026 redesign is tagged `v1-before-redesign`.
