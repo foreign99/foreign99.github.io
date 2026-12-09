@@ -826,8 +826,13 @@ mark {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-4) var(--s-5);
+  gap: var(--s-3) var(--s-5);
   margin-top: var(--s-6);
+}
+
+.hero-social {
+  display: flex;
+  gap: var(--s-5);
 }
 
 .proof-title {
@@ -1152,12 +1157,12 @@ mark {
   }
 }
 
-:root[data-theme="dark"] .xp-logo {
+:root[data-theme="dark"] :is(.xp-logo, .into-mark--logo) {
   filter: brightness(0.92);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .xp-logo {
+  :root:not([data-theme="light"]) :is(.xp-logo, .into-mark--logo) {
     filter: brightness(0.92);
   }
 }
@@ -1649,6 +1654,113 @@ mark {
 @media (min-width: 56.25rem) {
   .about-grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ---------- lately: dashed cards, because these are ongoing ---------- */
+
+.lately {
+  border-top: 1px solid var(--line);
+}
+
+.lately > .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.into {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.into-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-5) var(--s-4);
+  background: var(--paper);
+  border: 1px dashed var(--line-ui);
+  min-width: 0;
+}
+
+.into-mark {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--cobalt);
+}
+
+.into-mark svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.into-mark--logo {
+  display: block;
+  padding: 0.35rem;
+  background: #fff;
+}
+
+.into-mark--logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.into-meta {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 0.15rem;
+  color: var(--muted);
+}
+
+.into-title,
+.into-text,
+.into-links,
+.into-photo {
+  grid-column: 1 / -1;
+}
+
+.into-title {
+  margin-top: var(--s-3);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.into-text {
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.into-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+}
+
+/* optional photo: add it as the last child of a card */
+.into-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-top: var(--s-2);
+  border: 1px solid var(--line-strong);
+}
+
+@media (min-width: 48rem) {
+  .into {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .into-card {
+    padding: var(--s-6) var(--s-5);
   }
 }
 

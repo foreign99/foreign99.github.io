@@ -13,7 +13,7 @@ It is plain HTML and CSS with no build step. One small script, `assets/site.js`,
 - `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones.
 - `assets/fonts/`: Bricolage Grotesque and JetBrains Mono (latin subsets), under the SIL Open Font License. The licence texts sit beside them.
 - `assets/og.png`: the preview image used when the link is shared.
-- `assets/logos/`: the logos shown beside each Experience row. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners and are used only to show where the work or study took place.
+- `assets/logos/`: the logos shown beside each Experience row, plus the Real Madrid crest in the Lately section. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners. The Experience logos show where the work or study took place, and the crest names the club I follow.
 
 ## Preview locally
 
@@ -33,10 +33,13 @@ Dates are written by hand. Nothing on the page is positioned by date.
 - Each January: the year in "© 2026".
 - When a role changes: the first Experience row ("to now"), the hero status line, the first "Recent work" row, the JSON-LD block in `<head>`, and the "2026 / At Naturipe Farms since January" pair in About.
 - New analytics or team project: add a card at the top of the dark band, renumber the cards, and update "Showing 4" and the word "Four" in the gloss.
+- New item under Lately: copy an `.into-card`, number it, and give it a one-word label. The mark is either an icon from the sprite at the top of `index.html` or a logo inside `.into-mark--logo`. Remove a card when the interest fades.
+- Photo under Lately: save a 4:3 WebP (about 1200 by 900) in `assets/img/` and add `<img class="into-photo" src="assets/img/NAME.webp" width="1200" height="900" alt="..." loading="lazy" decoding="async" />` as the last child of the card. Write alt text that says what the photo shows.
+- New section: every section header carries a sheet number such as "06 / 07". Renumber them all, and add the section to the phone menu and the footer index.
 - New software project: add a `.proj` row, number it, and update "Showing 2", the "1 live / 1 in development" label and the gloss.
 - When GTO Libre is released: switch its badge, frame and stamp to the live style (solid, not dashed), link its name to the live site, and update the hero row, the gloss and the label strip. Rename links if the repository is renamed.
 - When either app's look changes: retake its three screenshots (800, 1600 and the phone crop).
-- Whenever `styles.css` or `assets/site.js` changes, bump `?v=2` in `index.html` (and `404.html` for the stylesheet) so visitors do not get new HTML with old styles.
+- Whenever `styles.css` or `assets/site.js` changes, bump the `?v=` number on that file's link in `index.html` (and in `404.html` for the stylesheet) so visitors do not get new HTML with old styles.
 - Numbers: the page shows only the numbers listed under "The numbers". Most Kellogg and Naturipe numbers stay off the page on purpose. The blueberry figure is stated as an average with no time period.
 
 ## Design
