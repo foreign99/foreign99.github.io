@@ -7,7 +7,7 @@ It is plain HTML and CSS with no build step. One small script, `assets/site.js`,
 ## Files
 
 - `index.html`: the page.
-- `styles.css`: all styles, light and dark. The dark colours appear twice, once for the system setting and once for the theme switch. Keep the two blocks the same.
+- `styles.css`: all styles, in three themes: light, dark and blueprint. The dark colours appear twice, once for the system setting and once for the theme switch. Keep the two blocks the same. Blueprint (cobalt-blue paper, pale lines) is reached only through the theme switch, which cycles light, dark, blueprint. If you add a colour token, define it in all three.
 - `assets/site.js`: the optional extras listed above.
 - `404.html`: shown for addresses that do not exist.
 - `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones. PDF Libre has two sets: its home page (`pdf-libre-home-*`) and the editor.

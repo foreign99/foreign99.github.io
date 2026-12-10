@@ -13,25 +13,29 @@
     }
   }
 
-  // Theme switch: overrides the system setting and remembers the choice.
+  // Theme switch: cycles light, dark and blueprint, overrides the system setting and remembers the choice.
   guard(function () {
     var btn = document.querySelector(".theme-btn");
     if (!btn) return;
     var system = window.matchMedia("(prefers-color-scheme: dark)");
     var metas = document.querySelectorAll('meta[name="theme-color"]');
 
+    var order = ["light", "dark", "blueprint"];
+    var papers = { light: "#f1eee6", dark: "#111413", blueprint: "#173585" };
+    var labels = { light: "Switch to dark theme", dark: "Switch to blueprint theme", blueprint: "Switch to light theme" };
+
     function current() {
       var set = root.getAttribute("data-theme");
-      if (set === "light" || set === "dark") return set;
+      if (order.indexOf(set) !== -1) return set;
       return system.matches ? "dark" : "light";
     }
 
     function sync() {
       var theme = current();
-      btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.setAttribute("aria-label", labels[theme]);
       if (root.hasAttribute("data-theme")) {
         metas.forEach(function (m) {
-          m.setAttribute("content", theme === "dark" ? "#111413" : "#f1eee6");
+          m.setAttribute("content", papers[theme]);
         });
       }
     }
@@ -39,7 +43,7 @@
     btn.hidden = false;
     sync();
     btn.addEventListener("click", function () {
-      var next = current() === "dark" ? "light" : "dark";
+      var next = order[(order.indexOf(current()) + 1) % order.length];
       root.setAttribute("data-theme", next);
       try {
         localStorage.setItem("theme", next);
