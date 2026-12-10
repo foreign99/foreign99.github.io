@@ -2155,7 +2155,7 @@ mark {
   min-height: 2.6rem;
   padding: 0.15rem;
   background: var(--lg-raised);
-  border: 1px solid var(--lg-line);
+  border: 1px solid #6e685f;
   color: var(--lg-ink);
   font-family: var(--font-mono);
   line-height: 1.15;
