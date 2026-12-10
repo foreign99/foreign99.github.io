@@ -1894,6 +1894,109 @@ mark {
   }
 }
 
+/* ---------- forecast line: solid for finished work, dashed and widening for work in progress ---------- */
+
+.run-done,
+.run-wip {
+  position: relative;
+}
+
+.fc {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .fc {
+    /* the line sits in the middle of the left margin, so it never reaches the text */
+    --fc-w: calc((100% - min(100% - 2 * var(--gutter), var(--shell-max))) / 2);
+    --fc-x: calc(var(--fc-w) / 2);
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: clip;
+    pointer-events: none;
+    view-timeline: --fc block;
+  }
+  .fc i {
+    position: absolute;
+    top: 0;
+  }
+  .fc-line {
+    bottom: 0;
+    left: calc(var(--fc-x) - 1px);
+    width: 2px;
+    background: var(--cobalt);
+  }
+  .fc--wip .fc-line {
+    background: repeating-linear-gradient(to bottom, var(--cobalt) 0 7px, transparent 7px 14px);
+  }
+  .fc-cone {
+    bottom: 0;
+    left: 0;
+    width: var(--fc-w);
+    background: var(--cobalt);
+    opacity: 0.12;
+    clip-path: polygon(50% 0, calc(100% - 4px) 100%, 4px 100%);
+  }
+  .fc-dot {
+    display: none;
+    height: 100%;
+    width: 0.9rem;
+    left: calc(var(--fc-x) - 0.45rem);
+  }
+  .fc-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--cobalt);
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+  /* inside the dark band the line takes the band's own blue */
+  .band::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: calc(((100% - min(100% - 2 * var(--gutter), var(--shell-max))) / 4) - 1px);
+    width: 2px;
+    background: var(--cobalt);
+    pointer-events: none;
+  }
+}
+
+/* "today" travels down the line with the page, using the scroll position only. It is skipped where unsupported. */
+@media (min-width: 80rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .fc-dot {
+      display: block;
+      animation: fc-travel linear both;
+      animation-timeline: --fc;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+  }
+}
+
+@keyframes fc-travel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  0.5% {
+    opacity: 1;
+  }
+  99.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(100% - 0.9rem));
+  }
+}
+
 /* ---------- numbers ---------- */
 
 .stats {

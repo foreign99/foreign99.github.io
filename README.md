@@ -42,6 +42,7 @@ Dates are written by hand. Nothing on the page is positioned by date.
 - New software project: add a `.proj` row, number it, and update "Showing 2", the "1 live / 1 in development" label and the gloss.
 - When GTO Libre is released: switch its badge, frame and stamp to the live style (solid, not dashed), link its name to the live site, and update the hero row, the gloss and the label strip. Rename links if the repository is renamed.
 - When either app's look changes: retake its screenshots (800, 1600 and the phone crop of each).
+- Forecast line (wide screens only): Experience and Analytics sit in `.run-done` (solid line), Software and everything after it in `.run-wip` (dashed line). When a section is finished, move it into the other wrapper.
 - Whenever `styles.css` or `assets/site.js` changes, bump the `?v=` number on that file's link in `index.html` (and in `404.html` for the stylesheet) so visitors do not get new HTML with old styles.
 - Numbers: the page shows only the numbers listed under "The numbers". Most Kellogg and Naturipe numbers stay off the page on purpose. The blueberry figure is stated as an average with no time period.
 
