@@ -577,6 +577,17 @@
     if (!document.startViewTransition) return;
     var links = document.querySelectorAll(".proof-name");
     var name = "entry";
+    var named = [];
+    var jumps = 0;
+
+    // Two elements with the same name would cancel the next transition.
+    function clearNames() {
+      named.forEach(function (el) {
+        el.style.viewTransitionName = "";
+        el.style.width = "";
+      });
+      named = [];
+    }
 
     links.forEach(function (link) {
       var hash = link.getAttribute("href") || "";
@@ -589,19 +600,23 @@
         if (!heading) return;
         e.preventDefault();
 
+        clearNames();
         link.style.viewTransitionName = name;
+        named.push(link);
         var transition = document.startViewTransition(function () {
-          link.style.viewTransitionName = "";
+          clearNames();
           heading.style.viewTransitionName = name;
           heading.style.width = "fit-content";
-          target.scrollIntoView({ behavior: "instant", block: "start" });
+          named.push(heading);
+          // Push before scrolling, so the back button returns to where the visitor was.
           history.pushState(null, "", hash);
+          target.scrollIntoView({ behavior: "instant", block: "start" });
           openHashTarget();
         });
+        var turn = ++jumps;
         transition.finished.finally(function () {
-          link.style.viewTransitionName = "";
-          heading.style.viewTransitionName = "";
-          heading.style.width = "";
+          if (turn !== jumps) return;
+          clearNames();
           if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
           heading.focus({ preventScroll: true });
         });
