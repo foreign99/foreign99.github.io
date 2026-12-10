@@ -18,6 +18,15 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Caveat";
+  src: url("assets/fonts/caveat.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------- tokens ---------- */
 
 :root {
@@ -40,6 +49,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --fs-hero: clamp(5rem, 26vw, 7.5rem);
@@ -1994,6 +2004,41 @@ mark {
   100% {
     opacity: 0;
     transform: translateY(calc(100% - 0.9rem));
+  }
+}
+
+/* margin notes: pencil-style, in the flow so they can never cover other text */
+
+.note-hand {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  max-width: 24rem;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--cobalt-deep);
+}
+
+.note-arrow {
+  flex: none;
+  width: 2.1rem;
+  height: 2rem;
+  margin-top: -0.15rem;
+}
+
+.proj-main > .note-hand {
+  justify-self: start;
+}
+
+@media (min-width: 48rem) {
+  .note-hand {
+    rotate: -1.5deg;
+  }
+  .proj-main > .note-hand + .proj-desc,
+  .proj-main > .proj-desc + .note-hand {
+    margin-top: var(--s-1);
   }
 }
 
