@@ -221,7 +221,6 @@
     var panel = make("div", "lg");
     var top = make("div", "lg-top");
     var headline = make("div", "lg-head");
-    headline.setAttribute("aria-live", "polite");
     var big = make("strong", "lg-big");
     var sentence = make("p", "lg-sentence");
     headline.appendChild(big);
@@ -394,6 +393,8 @@
     });
     draw();
     show(true);
+    // Announce seat changes only, not the first drawing on load.
+    headline.setAttribute("aria-live", "polite");
   });
 
   // Two cards in About: deal a random hand and say what GTO Libre does with it on the button.
