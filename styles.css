@@ -2448,6 +2448,16 @@ mark {
   flex-wrap: wrap;
 }
 
+/* brand glyphs beside a name: one colour, so they hold up in every theme */
+.logo {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.14em;
+  flex: none;
+}
+
 .stack li:not(:last-child)::after {
   content: " /";
   margin-right: 0.35em;

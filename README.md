@@ -14,6 +14,7 @@ It is plain HTML and CSS with no build step. One small script, `assets/site.js`,
 - `assets/fonts/`: Bricolage Grotesque, JetBrains Mono and Caveat (latin subsets, Caveat only at weight 600 for the margin notes), under the SIL Open Font License. The licence texts sit beside them.
 - `assets/og.png`: the preview image used when the link is shared.
 - `assets/logos/`: the logos shown beside each Experience row. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners. They show where the work or study took place.
+- Brand glyphs: the small one-colour marks beside LinkedIn, GitHub and the tools under Stack are symbols named `l-*` in the sprite at the top of `index.html`, taken from Simple Icons (CC0). The marks belong to their owners. SQL uses a plain database drawing, and Microsoft Fabric has no mark in that set, so it is text only. To add one, copy a symbol and put `<svg class="logo"><use href="#l-NAME" /></svg>` before the name.
 
 ## Preview locally
 
