@@ -10,7 +10,7 @@ It is plain HTML and CSS with no build step. One small script, `assets/site.js`,
 - `styles.css`: all styles, light and dark. The dark colours appear twice, once for the system setting and once for the theme switch. Keep the two blocks the same.
 - `assets/site.js`: the optional extras listed above.
 - `404.html`: shown for addresses that do not exist.
-- `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones.
+- `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones. PDF Libre has two sets: its home page (`pdf-libre-home-*`) and the editor.
 - `assets/fonts/`: Bricolage Grotesque and JetBrains Mono (latin subsets), under the SIL Open Font License. The licence texts sit beside them.
 - `assets/og.png`: the preview image used when the link is shared.
 - `assets/logos/`: the logos shown beside each Experience row, plus the Real Madrid crest in the Lately section. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners. The Experience logos show where the work or study took place, and the crest names the club I follow.
@@ -39,7 +39,7 @@ Dates are written by hand. Nothing on the page is positioned by date.
 - New section: every section header carries a sheet number such as "06 / 07". Renumber them all, and add the section to the phone menu and the footer index.
 - New software project: add a `.proj` row, number it, and update "Showing 2", the "1 live / 1 in development" label and the gloss.
 - When GTO Libre is released: switch its badge, frame and stamp to the live style (solid, not dashed), link its name to the live site, and update the hero row, the gloss and the label strip. Rename links if the repository is renamed.
-- When either app's look changes: retake its three screenshots (800, 1600 and the phone crop).
+- When either app's look changes: retake its screenshots (800, 1600 and the phone crop of each).
 - Whenever `styles.css` or `assets/site.js` changes, bump the `?v=` number on that file's link in `index.html` (and in `404.html` for the stylesheet) so visitors do not get new HTML with old styles.
 - Numbers: the page shows only the numbers listed under "The numbers". Most Kellogg and Naturipe numbers stay off the page on purpose. The blueberry figure is stated as an average with no time period.
 

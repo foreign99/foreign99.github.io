@@ -1585,6 +1585,15 @@ mark {
   box-shadow: 0 18px 36px -24px rgb(16 19 18 / 0.45);
 }
 
+.plate-art--pair {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.plate-art--pair picture {
+  display: block;
+}
+
 .stamp {
   position: absolute;
   bottom: 1.5rem;
@@ -1631,6 +1640,17 @@ mark {
   }
   .plate {
     margin: var(--s-5) 0;
+  }
+  /* two screenshots: the second overlaps the first, so the frame keeps its height */
+  .plate-art--pair {
+    display: block;
+  }
+  .plate-art--pair picture {
+    width: 66%;
+  }
+  .plate-art--pair picture + picture {
+    position: relative;
+    margin: -22% 0 0 auto;
   }
 
   /* enhanced: one sticky specimen frame swaps with the active row */
