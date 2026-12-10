@@ -1052,72 +1052,161 @@ mark {
   }
 }
 
-/* hero motion: the name inks in, crop marks frame it, the highlights follow */
+/* crop marks: four corners around the name */
 
-.hero-name::before {
+.crop {
   --mark: 1.1rem;
-  content: "";
   position: absolute;
   inset: -0.5rem -0.9rem -0.6rem -0.6rem;
   pointer-events: none;
-  background-image: linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0),
-    linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0), linear-gradient(var(--cobalt) 0 0);
-  background-repeat: no-repeat;
-  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
-  background-size: var(--mark) 2px, 2px var(--mark), var(--mark) 2px, 2px var(--mark), var(--mark) 2px, 2px var(--mark), var(--mark) 2px, 2px var(--mark);
+}
+
+.crop i {
+  position: absolute;
+  width: var(--mark);
+  height: var(--mark);
+  border: 0 solid var(--cobalt);
+}
+
+.crop i:nth-child(1) {
+  --n: 0;
+  --clip: inset(0 100% 100% 0);
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.crop i:nth-child(2) {
+  --n: 1;
+  --clip: inset(0 0 100% 100%);
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.crop i:nth-child(3) {
+  --n: 2;
+  --clip: inset(100% 0 0 100%);
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.crop i:nth-child(4) {
+  --n: 3;
+  --clip: inset(100% 100% 0 0);
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
 }
 
 @media (min-width: 56.25rem) {
-  .hero-name::before {
+  .crop {
     --mark: 1.5rem;
     inset: -1rem -1.75rem -0.75rem -1rem;
   }
 }
 
+/* The proof list's top rule is a line of its own so it can be drawn in. */
+.proof-title {
+  position: relative;
+  border-top: 0;
+}
+
+.proof-title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+/* Load sequence, about 1.2s: crop marks and rules are drawn, the grid wipes in, the name settles, the rest fades in.
+   Without animation support everything simply shows in its final state. */
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-name span {
-    animation: name-in 0.9s var(--ease) both;
+  .site-header,
+  .proof li,
+  .ticker {
+    border-color: transparent;
   }
-  .hero-name span + span {
-    animation-delay: 0.1s;
+  .site-header::after,
+  .proof li::after,
+  .ticker::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+    transform-origin: left;
+    animation: rule-in 0.5s var(--ease) var(--d, 0s) both;
   }
-  .hero-name::before {
-    animation: frame-in 0.6s var(--ease) 0.75s both;
+  .site-header::after {
+    bottom: -1px;
+  }
+  .proof li::after {
+    bottom: -1px;
+  }
+  .ticker::before {
+    top: -1px;
+    background: var(--line-strong);
+    --d: 0.25s;
+    animation-duration: 0.6s;
+  }
+  .proof-title::before {
+    animation: rule-in 0.45s var(--ease) 0.2s both;
+  }
+  .hero::before {
+    animation: wipe-in 0.6s var(--ease) 0.15s both;
+  }
+  .crop i {
+    animation: corner-in 0.35s var(--ease) calc(var(--n) * 0.1s) both;
+  }
+  .hero-name > span:not(.crop) {
+    animation: name-in 0.7s var(--ease) 0.2s both;
+  }
+  .hero-name > span:not(.crop) + span:not(.crop) {
+    animation-delay: 0.28s;
+  }
+  .crop {
     transition: scale 0.3s var(--ease);
   }
-  .hero-name:hover::before {
+  .hero-name:hover .crop {
     scale: 1.015 1.03;
   }
   .hero-status,
   .hero-lead,
   .hero-actions,
-  .proof-title,
-  .proof li {
-    animation: rise-in 0.7s var(--ease) var(--d, 0s) both;
+  .proof li > * {
+    animation: rise-in 0.5s var(--ease) var(--d, 0s) both;
   }
-  .hero-lead {
-    --d: 0.3s;
-  }
-  .hero-actions {
-    --d: 0.4s;
-  }
-  .proof-title {
-    --d: 0.35s;
-  }
-  .proof li:nth-child(1) {
+  .hero-status {
     --d: 0.45s;
   }
+  .hero-lead {
+    --d: 0.55s;
+  }
+  .hero-actions {
+    --d: 0.62s;
+  }
+  .proof li:nth-child(1) {
+    --d: 0.3s;
+  }
   .proof li:nth-child(2) {
-    --d: 0.53s;
+    --d: 0.36s;
   }
   .proof li:nth-child(3) {
-    --d: 0.61s;
+    --d: 0.42s;
   }
   .proof li:nth-child(4) {
-    --d: 0.69s;
+    --d: 0.48s;
   }
   .hero-lead strong {
-    animation: sweep-low 0.8s var(--ease) 0.9s both;
+    animation: sweep-low 0.5s var(--ease) 0.75s both;
   }
 }
 
@@ -1129,10 +1218,27 @@ mark {
   }
 }
 
-@keyframes frame-in {
+@keyframes corner-in {
   from {
-    opacity: 0;
-    scale: 0.94 0.88;
+    clip-path: var(--clip);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
@@ -2315,7 +2421,7 @@ mark {
   .site-header,
   .menu-panel,
   .ticker,
-  .hero-name::before,
+  .crop,
   .theme-btn,
   .copy-btn,
   .skip-link {
