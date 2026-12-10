@@ -2,7 +2,7 @@
 
 Arjun Singh's portfolio, served by GitHub Pages at https://foreign99.github.io/.
 
-It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the moving list in the hero and its pause button, the hover preview under Software, reveals on scroll, the footer clock and the copy button. The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
+It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the moving list in the hero and its pause button, the hover preview under Software, reveals on scroll, the footer clock and the copy button. It also builds the live GTO Libre chart from `assets/gto-chart-data.js`. The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
 
 ## Files
 
@@ -41,6 +41,7 @@ Dates are written by hand. Nothing on the page is positioned by date.
 - New section: every section header carries a sheet number such as "06 / 07". Renumber them all, and add the section to the phone menu and the footer index.
 - New software project: add a `.proj` row, number it, and update "Showing 2", the "1 live / 1 in development" label and the gloss.
 - When GTO Libre is released: switch its badge, frame and stamp to the live style (solid, not dashed), link its name to the live site, and update the hero row, the gloss and the label strip. Rename links if the repository is renamed.
+- When the opening charts change: regenerate `assets/gto-chart-data.js` from the app's `cash-6max-100bb.json`. It feeds the live chart in the GTO Libre specimen. Without it, only the screenshot shows.
 - When either app's look changes: retake its screenshots (800, 1600 and the phone crop of each).
 - Forecast line (wide screens only): Experience and Analytics sit in `.run-done` (solid line), Software and everything after it in `.run-wip` (dashed line). When a section is finished, move it into the other wrapper.
 - Whenever `styles.css` or `assets/site.js` changes, bump the `?v=` number on that file's link in `index.html` (and in `404.html` for the stylesheet) so visitors do not get new HTML with old styles.

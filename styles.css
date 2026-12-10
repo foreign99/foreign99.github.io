@@ -2042,6 +2042,285 @@ mark {
   }
 }
 
+/* ---------- live chart in the GTO Libre specimen ----------
+   It is a specimen of the app, so it keeps the app's own graphite, ivory and champagne in every site theme. */
+
+.plate-switch {
+  display: flex;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.plate-tab {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  background: transparent;
+  border: 1px solid var(--line-ui);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.plate-tab + .plate-tab {
+  margin-left: -1px;
+}
+
+.plate-tab:hover {
+  color: var(--cobalt);
+}
+
+.plate-tab[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.plate-art.is-live {
+  container-type: inline-size;
+  padding: var(--s-2);
+}
+
+.lg {
+  --lg-bg: #161514;
+  --lg-raised: #232120;
+  --lg-line: #3a3733;
+  --lg-ink: #f6efe2;
+  --lg-soft: #b9b2a4;
+  --lg-gold: #d6bc8b;
+  --lg-red: #c23c36;
+  --lg-fold: #2b2927;
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-3);
+  background: var(--lg-bg);
+  border: 1px solid var(--lg-line);
+  color: var(--lg-ink);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.lg :focus-visible {
+  outline-color: var(--lg-gold);
+}
+
+.lg-top {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+}
+
+.lg-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.lg-big {
+  flex: none;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--lg-gold);
+}
+
+.lg-sentence {
+  color: var(--lg-ink);
+  max-width: 24ch;
+}
+
+.lg-table {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 16 / 8.5;
+  margin-inline: auto;
+}
+
+.lg-felt {
+  position: absolute;
+  inset: 16% 10%;
+  border: 1px solid var(--lg-line);
+  border-radius: 50%;
+  background: #1d1b1a;
+}
+
+.lg-seat {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  min-height: 2.6rem;
+  padding: 0.15rem;
+  background: var(--lg-raised);
+  border: 1px solid var(--lg-line);
+  color: var(--lg-ink);
+  font-family: var(--font-mono);
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.lg-seat-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lg-seat-pct {
+  font-size: 0.6875rem;
+}
+
+.lg-seat:hover {
+  border-color: var(--lg-gold);
+}
+
+.lg-seat[aria-pressed="true"] {
+  background: var(--lg-gold);
+  border-color: var(--lg-gold);
+  color: #161514;
+}
+
+.lg-seat:disabled {
+  border-style: dashed;
+  color: var(--lg-soft);
+  background: transparent;
+  cursor: default;
+}
+
+.lg-chart {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.lg-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--lg-bg);
+}
+
+.lg-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: linear-gradient(90deg, var(--lg-red) var(--p, 0%), var(--lg-fold) var(--p, 0%));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: max(9px, calc(100cqw / 13 * 0.37));
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lg-cell small {
+  font-size: 0.68em;
+  letter-spacing: 0;
+}
+
+.lg-cell.is-close::after,
+.lg-key--close {
+  content: "";
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--lg-bg);
+}
+
+.lg-cell.is-close::after {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 4px;
+  height: 4px;
+}
+
+.lg-cell:hover,
+.lg-cell.is-cur {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.lg-grid:focus-visible {
+  outline: 2px solid var(--lg-gold);
+  outline-offset: 2px;
+}
+
+.lg-status {
+  min-height: 1.35em;
+  color: var(--lg-ink);
+}
+
+.lg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  color: var(--lg-soft);
+  font-size: var(--fs-meta);
+  line-height: 1.3;
+}
+
+.lg-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lg-key {
+  flex: none;
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.lg-key--raise {
+  background: var(--lg-red);
+}
+
+.lg-key--fold {
+  background: var(--lg-fold);
+  border: 1px solid var(--lg-line);
+}
+
+.lg-key--close {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.125rem;
+}
+
+@container (min-width: 34rem) {
+  .lg {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-areas: "top chart" "legend chart";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .lg-top {
+    grid-area: top;
+  }
+  .lg-chart {
+    grid-area: chart;
+  }
+  .lg-legend {
+    grid-area: legend;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lg-grid.is-swap {
+    animation: fade-in 0.2s var(--ease);
+  }
+}
+
 /* ---------- numbers ---------- */
 
 .stats {

@@ -161,6 +161,238 @@
     });
   });
 
+  // GTO Libre specimen: a small working copy of the opening charts, next to the screenshot.
+  guard(function () {
+    var data = window.GTO_CHARTS;
+    var fig = document.querySelector("figure.plate--dev");
+    if (!data || !fig) return;
+    var art = fig.querySelector(".plate-art");
+    var head = fig.querySelector(".plate-head");
+    var cap = fig.querySelector(".plate-cap");
+    var shot = art && art.querySelector("picture");
+    var stamp = art && art.querySelector(".stamp");
+    if (!art || !head || !cap || !shot) return;
+
+    var ranks = "AKQJT98765432".split("");
+    var seats = ["UTG", "HJ", "CO", "BTN", "SB"];
+    var phrase = { UTG: "under the gun", HJ: "the hijack", CO: "the cutoff", BTN: "the button", SB: "the small blind" };
+    // Places around the table, as percentages of its width and height, clockwise from the upper left.
+    var spot = { UTG: [14, 31], HJ: [50, 12], CO: [86, 31], BTN: [86, 69], SB: [50, 88], BB: [14, 69] };
+    var seatList = seats.filter(function (k) {
+      return data[k] && data[k].raise && data[k].raise.length === 169;
+    });
+    if (seatList.indexOf("BTN") === -1) return;
+
+    function make(tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function handName(i) {
+      var r = Math.floor(i / 13);
+      var c = i % 13;
+      if (r === c) return ranks[r] + ranks[c];
+      return r < c ? ranks[r] + ranks[c] + "s" : ranks[c] + ranks[r] + "o";
+    }
+
+    var sel = seatList.indexOf("BTN") !== -1 ? "BTN" : seatList[0];
+    var pinned = -1;
+    var cur = -1;
+    var idle = "Tap a hand to see how often it is raised.";
+
+    // The switch between the live chart and the screenshot.
+    var sw = make("div", "plate-switch");
+    sw.setAttribute("role", "group");
+    sw.setAttribute("aria-label", "Show");
+    var bLive = make("button", "plate-tab label", "Live chart");
+    var bShot = make("button", "plate-tab label", "Screenshot");
+    bLive.type = "button";
+    bShot.type = "button";
+    sw.appendChild(bLive);
+    sw.appendChild(bShot);
+    head.insertAdjacentElement("afterend", sw);
+
+    // The panel.
+    var panel = make("div", "lg");
+    var top = make("div", "lg-top");
+    var headline = make("div", "lg-head");
+    headline.setAttribute("aria-live", "polite");
+    var big = make("strong", "lg-big");
+    var sentence = make("p", "lg-sentence");
+    headline.appendChild(big);
+    headline.appendChild(sentence);
+
+    var table = make("div", "lg-table");
+    table.appendChild(make("div", "lg-felt"));
+    var seatBtns = {};
+    seatList.concat(["BB"]).forEach(function (k) {
+      var b = make("button", "lg-seat");
+      b.type = "button";
+      b.style.left = spot[k][0] + "%";
+      b.style.top = spot[k][1] + "%";
+      b.appendChild(make("span", "lg-seat-name", k));
+      if (k === "BB") {
+        b.disabled = true;
+        b.appendChild(make("span", "lg-seat-pct", "no chart"));
+      } else {
+        b.appendChild(make("span", "lg-seat-pct", data[k].pct + "%"));
+        b.addEventListener("click", function () {
+          choose(k);
+        });
+        seatBtns[k] = b;
+      }
+      table.appendChild(b);
+    });
+    top.appendChild(headline);
+    top.appendChild(table);
+
+    var chart = make("div", "lg-chart");
+    var grid = make("div", "lg-grid");
+    grid.tabIndex = 0;
+    grid.setAttribute("role", "group");
+    var cells = [];
+    for (var i = 0; i < 169; i++) {
+      var cell = make("span", "lg-cell");
+      var name = handName(i);
+      cell.appendChild(document.createTextNode(name.slice(0, 2)));
+      if (name.length === 3) cell.appendChild(make("small", "", name.charAt(2)));
+      cells.push(cell);
+      grid.appendChild(cell);
+    }
+    var status = make("p", "lg-status", idle);
+    var legend = make("ul", "lg-legend");
+    legend.setAttribute("role", "list");
+    [
+      ["lg-key lg-key--raise", "Raise"],
+      ["lg-key lg-key--fold", "Fold"],
+      ["lg-key lg-key--close", "Close decision: raising and folding are worth almost the same"],
+    ].forEach(function (item) {
+      var li = make("li");
+      li.appendChild(make("i", item[0]));
+      li.appendChild(document.createTextNode(item[1]));
+      legend.appendChild(li);
+    });
+    chart.appendChild(grid);
+    chart.appendChild(status);
+    panel.appendChild(top);
+    panel.appendChild(chart);
+    panel.appendChild(legend);
+    art.insertBefore(panel, shot);
+
+    function describe(i) {
+      var v = data[sel].raise[i];
+      var text = handName(i) + ": " + (v >= 100 ? "always raised" : v <= 0 ? "folded" : "raised " + v + "% of the time");
+      if (data[sel].close.indexOf(i) !== -1) text += ". A close decision.";
+      return text;
+    }
+
+    function showStatus(i) {
+      status.textContent = i >= 0 ? describe(i) : idle;
+    }
+
+    function draw() {
+      var chartData = data[sel];
+      big.textContent = chartData.pct + "%";
+      sentence.textContent = "of hands raised from " + phrase[sel] + " when everyone folds to you";
+      grid.setAttribute("aria-label", "Opening chart for " + phrase[sel] + ": raises " + chartData.pct + "% of hands. Use the arrow keys to read each hand.");
+      cells.forEach(function (el, n) {
+        var v = chartData.raise[n];
+        el.style.setProperty("--p", v + "%");
+        el.classList.toggle("is-close", chartData.close.indexOf(n) !== -1);
+      });
+      seatList.forEach(function (k) {
+        seatBtns[k].setAttribute("aria-pressed", k === sel ? "true" : "false");
+      });
+    }
+
+    function choose(k) {
+      if (k === sel) return;
+      sel = k;
+      draw();
+      pinned = -1;
+      showStatus(cur >= 0 && document.activeElement === grid ? cur : -1);
+      if (!reduce.matches) {
+        grid.classList.remove("is-swap");
+        void grid.offsetWidth;
+        grid.classList.add("is-swap");
+      }
+    }
+
+    function mark(i) {
+      if (cur >= 0) cells[cur].classList.remove("is-cur");
+      cur = i;
+      if (i >= 0) cells[i].classList.add("is-cur");
+    }
+
+    function indexOf(target) {
+      var el = target.closest ? target.closest(".lg-cell") : null;
+      return el ? cells.indexOf(el) : -1;
+    }
+
+    grid.addEventListener("pointerover", function (e) {
+      var n = indexOf(e.target);
+      if (n >= 0) showStatus(n);
+    });
+    grid.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") showStatus(pinned);
+    });
+    grid.addEventListener("click", function (e) {
+      var n = indexOf(e.target);
+      if (n < 0) return;
+      pinned = n;
+      showStatus(n);
+    });
+    grid.addEventListener("focus", function () {
+      mark(cur >= 0 ? cur : 0);
+      status.setAttribute("aria-live", "polite");
+      showStatus(cur);
+    });
+    grid.addEventListener("blur", function () {
+      mark(-1);
+      cur = -1;
+      status.removeAttribute("aria-live");
+      showStatus(pinned);
+    });
+    grid.addEventListener("keydown", function (e) {
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -13, ArrowDown: 13 }[e.key];
+      var next = cur;
+      if (step !== undefined) next = cur + step;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = 168;
+      else return;
+      e.preventDefault();
+      if (step === -1 && cur % 13 === 0) next = cur;
+      if (step === 1 && cur % 13 === 12) next = cur;
+      if (next < 0 || next > 168) next = cur;
+      mark(next);
+      showStatus(next);
+    });
+
+    var shotCaption = cap.textContent;
+    var liveCaption = "A working copy of GTO Libre's opening charts: six players, 100 big blinds, raise to 2.5 big blinds. Pick a seat.";
+
+    function show(live) {
+      panel.hidden = !live;
+      shot.hidden = live;
+      if (stamp) stamp.hidden = live;
+      art.classList.toggle("is-live", live);
+      bLive.setAttribute("aria-pressed", live ? "true" : "false");
+      bShot.setAttribute("aria-pressed", live ? "false" : "true");
+      cap.textContent = live ? liveCaption : shotCaption;
+    }
+
+    bLive.addEventListener("click", function () {
+      show(true);
+    });
+    bShot.addEventListener("click", function () {
+      show(false);
+    });
+    draw();
+    show(true);
+  });
+
   // Footer clock: local time in Kalamazoo.
   guard(function () {
     var el = document.getElementById("clock");
