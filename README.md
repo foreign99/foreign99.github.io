@@ -13,7 +13,7 @@ It is plain HTML and CSS with no build step. One small script, `assets/site.js`,
 - `assets/img/`: project screenshots in two sizes, plus a tighter crop for phones. PDF Libre has two sets: its home page (`pdf-libre-home-*`) and the editor.
 - `assets/fonts/`: Bricolage Grotesque and JetBrains Mono (latin subsets), under the SIL Open Font License. The licence texts sit beside them.
 - `assets/og.png`: the preview image used when the link is shared.
-- `assets/logos/`: the logos shown beside each Experience row, plus the Real Madrid crest in the Lately section. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners. The Experience logos show where the work or study took place, and the crest names the club I follow.
+- `assets/logos/`: the logos shown beside each Experience row. Each one was taken from the organisation's own website in December 2026 and resized. They belong to their owners. They show where the work or study took place.
 
 ## Preview locally
 
