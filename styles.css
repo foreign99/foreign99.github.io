@@ -2427,15 +2427,26 @@ mark {
   min-width: 0;
 }
 
-.about-side > h3 {
-  color: var(--muted);
-  padding-bottom: var(--s-3);
+.about-side .pair {
+  margin-top: 0;
+}
+
+/* stack: its own full-width block, each tool a tile */
+.stack-block {
+  margin-top: var(--s-8);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--ink);
+}
+
+.stack-title {
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  margin-bottom: var(--s-5);
 }
 
 .stack > div {
   display: grid;
-  gap: var(--s-2);
-  padding-block: 0.9rem;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
   border-top: 1px solid var(--line);
 }
 
@@ -2446,6 +2457,35 @@ mark {
 .stack ul {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 0.85em;
+  border: 1px solid var(--line-ui);
+  background: var(--paper);
+  font-size: clamp(1.0625rem, 0.98rem + 0.45vw, 1.3125rem);
+  line-height: 1.2;
+}
+
+.stack .logo {
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0;
+}
+
+@media (min-width: 56.25rem) {
+  .stack > div {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--s-5);
+    align-items: start;
+  }
+  .stack dt {
+    padding-top: 0.95em;
+  }
 }
 
 /* brand glyphs beside a name: one colour, so they hold up in every theme */
@@ -2456,12 +2496,6 @@ mark {
   margin-right: 0.4em;
   vertical-align: -0.14em;
   flex: none;
-}
-
-.stack li:not(:last-child)::after {
-  content: " /";
-  margin-right: 0.35em;
-  color: var(--line-ui);
 }
 
 @media (min-width: 56.25rem) {
