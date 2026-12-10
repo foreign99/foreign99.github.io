@@ -2941,6 +2941,26 @@ mark {
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
+/* ---------- view transition: a Recent work name morphs into its entry heading ---------- */
+
+::view-transition-group(entry) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* ---------- reduced motion, forced colours, print ---------- */
 
 @media (prefers-reduced-motion: reduce) {

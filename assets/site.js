@@ -5,6 +5,9 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // Opens the details of a project card when the address points at it. Set up near the end of the file.
+  var openHashTarget = function () {};
+
   function guard(fn) {
     try {
       fn();
@@ -556,7 +559,7 @@
 
   // Jumping to a project card opens its details.
   guard(function () {
-    function openTarget() {
+    openHashTarget = function () {
       var id = decodeURIComponent(location.hash.slice(1));
       if (!id) return;
       var target = document.getElementById(id);
@@ -564,8 +567,45 @@
         var details = target.querySelector("details");
         if (details) details.open = true;
       }
-    }
-    openTarget();
-    window.addEventListener("hashchange", openTarget);
+    };
+    openHashTarget();
+    window.addEventListener("hashchange", openHashTarget);
+  });
+
+  // Recent work: the clicked name morphs into the heading of its entry while the page jumps there.
+  guard(function () {
+    if (!document.startViewTransition) return;
+    var links = document.querySelectorAll(".proof-name");
+    var name = "entry";
+
+    links.forEach(function (link) {
+      var hash = link.getAttribute("href") || "";
+      if (hash.charAt(0) !== "#") return;
+      link.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (reduce.matches) return;
+        var target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        var heading = target && target.querySelector("h2, h3");
+        if (!heading) return;
+        e.preventDefault();
+
+        link.style.viewTransitionName = name;
+        var transition = document.startViewTransition(function () {
+          link.style.viewTransitionName = "";
+          heading.style.viewTransitionName = name;
+          heading.style.width = "fit-content";
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+          history.pushState(null, "", hash);
+          openHashTarget();
+        });
+        transition.finished.finally(function () {
+          link.style.viewTransitionName = "";
+          heading.style.viewTransitionName = "";
+          heading.style.width = "";
+          if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        });
+      });
+    });
   });
 })();

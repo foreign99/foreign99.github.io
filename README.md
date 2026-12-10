@@ -2,7 +2,7 @@
 
 Arjun Singh's portfolio, served by GitHub Pages at https://foreign99.github.io/.
 
-It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the moving list in the hero and its pause button, the hover preview under Software, reveals on scroll, the footer clock and the copy button. It also builds the live GTO Libre chart from `assets/gto-chart-data.js`, and deals the two cards in About (the sentence about the button reads the same data). The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
+It is plain HTML and CSS with no build step. One small script, `assets/site.js`, adds extras: the theme switch, closing the phone menu after a tap, the moving list in the hero and its pause button, the hover preview under Software, reveals on scroll, the footer clock and the copy button. It also builds the live GTO Libre chart from `assets/gto-chart-data.js` and deals the two cards in About, whose sentence about the button reads the same data. On a click in "Recent work" it morphs the name into its entry heading as the page jumps there; browsers without view transitions, and visitors who ask for reduced motion, just jump. The page is complete and usable with JavaScript turned off. GitHub Pages serves the `main` branch as it is.
 
 ## Files
 
