@@ -1874,11 +1874,12 @@ mark {
     width: calc(45% - var(--s-6));
     border-bottom: 1px solid var(--line);
   }
+  /* the plate runs into the section's bottom padding, so a tall frame is not pushed under the header at the last row */
   .has-specimen .plate {
     position: absolute;
     top: 0;
     right: 0;
-    bottom: 0;
+    bottom: -5rem;
     width: 55%;
     margin: 0;
     padding-top: var(--s-5);
@@ -2294,9 +2295,10 @@ mark {
   margin-inline: 0.125rem;
 }
 
-@container (min-width: 34rem) {
+/* side by side from about 464px of plate, so the sticky frame stays shorter than the screen at 1024 wide too */
+@container (min-width: 29rem) {
   .lg {
-    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 21rem);
     grid-template-areas: "top chart" "legend chart";
     grid-template-rows: auto 1fr;
     align-items: start;
@@ -2312,6 +2314,23 @@ mark {
     flex-direction: column;
     align-items: flex-start;
     align-self: end;
+  }
+}
+
+/* a narrow left column: a smaller number, a taller table and smaller seats */
+@container (min-width: 29rem) and (max-width: 33.99rem) {
+  .lg-big {
+    font-size: 2.25rem;
+  }
+  .lg-head {
+    flex-wrap: wrap;
+  }
+  .lg-table {
+    aspect-ratio: 16 / 10.5;
+  }
+  .lg-seat {
+    width: 3.4rem;
+    min-height: 2.25rem;
   }
 }
 
