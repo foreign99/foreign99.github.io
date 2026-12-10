@@ -393,6 +393,84 @@
     show(true);
   });
 
+  // Two cards in About: deal a random hand and say what GTO Libre does with it on the button.
+  guard(function () {
+    var box = document.querySelector(".deal");
+    if (!box) return;
+    var btn = box.querySelector(".deal-btn");
+    var line = box.querySelector(".deal-line");
+    var cards = box.querySelectorAll(".deal-card");
+    if (!btn || !line || cards.length !== 2) return;
+
+    var ranks = "AKQJT98765432".split("");
+    var rankNames = ["ace", "king", "queen", "jack", "ten", "nine", "eight", "seven", "six", "five", "four", "three", "two"];
+    var suits = ["spade", "heart", "diamond", "club"];
+    var suitClass = ["s", "h", "d", "c"];
+    var turns = 0;
+    var locked = false;
+
+    function pick() {
+      var a = Math.floor(Math.random() * 52);
+      var b = Math.floor(Math.random() * 51);
+      if (b >= a) b += 1;
+      return [a, b].map(function (n) {
+        return { rank: n % 13, suit: Math.floor(n / 13) };
+      });
+    }
+
+    function fill(side, card) {
+      side.className = "deal-side suit-" + suitClass[card.suit] + (side.classList.contains("deal-side--b") ? " deal-side--b" : "");
+      var r = ranks[card.rank] === "T" ? "10" : ranks[card.rank];
+      side.innerHTML = '<span class="deal-rank">' + r + '</span><svg class="deal-suit" aria-hidden="true" focusable="false"><use href="#s-' + suits[card.suit] + '"></use></svg>';
+    }
+
+    function cardName(card, first) {
+      var text = rankNames[card.rank] + " of " + suits[card.suit] + "s";
+      return first ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+    }
+
+    function handIndex(x, y) {
+      var hi = Math.min(x.rank, y.rank);
+      var lo = Math.max(x.rank, y.rank);
+      if (hi === lo) return { i: hi * 13 + hi, name: ranks[hi] + ranks[hi] };
+      if (x.suit === y.suit) return { i: hi * 13 + lo, name: ranks[hi] + ranks[lo] + "s" };
+      return { i: lo * 13 + hi, name: ranks[hi] + ranks[lo] + "o" };
+    }
+
+    function sentence(x, y) {
+      var text = cardName(x, true) + " and " + cardName(y, false) + ".";
+      var data = window.GTO_CHARTS;
+      if (data && data.BTN && data.BTN.raise && data.BTN.raise.length === 169) {
+        var h = handIndex(x, y);
+        var v = data.BTN.raise[h.i];
+        var action = v >= 100 ? "raises " + h.name + " every time" : v <= 0 ? "folds " + h.name : "raises " + h.name + " " + v + "% of the time";
+        text += " On the button, GTO Libre " + action + ".";
+      }
+      return text;
+    }
+
+    btn.addEventListener("click", function () {
+      if (locked) return;
+      var hand = pick();
+      turns += 1;
+      cards.forEach(function (card, n) {
+        var inner = card.querySelector(".deal-in");
+        var sides = inner.children;
+        // Sides take turns showing a face, so every deal is one flip.
+        fill(sides[turns % 2 === 1 ? 1 : 0], hand[n]);
+        inner.style.transform = "rotateY(" + turns * 180 + "deg)";
+      });
+      line.textContent = sentence(hand[0], hand[1]);
+      if (!reduce.matches) {
+        locked = true;
+        setTimeout(function () {
+          locked = false;
+        }, 620);
+      }
+    });
+    box.hidden = false;
+  });
+
   // Footer clock: local time in Kalamazoo.
   guard(function () {
     var el = document.getElementById("clock");

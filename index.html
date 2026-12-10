@@ -44,6 +44,10 @@
       <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2" /></symbol>
       <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor" /></symbol>
       <symbol id="i-theme" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" /></symbol>
+      <symbol id="s-spade" viewBox="0 0 24 24"><path d="M12 2C20 8.5 22 11.5 22 14.5a5 5 0 0 1-9 3c.2 1.8.9 3.2 2 4.5H9c1.1-1.3 1.8-2.7 2-4.5a5 5 0 0 1-9-3C2 11.5 4 8.5 12 2z" fill="currentColor" /></symbol>
+      <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.5C4 15 2 11 2 7.5a5 5 0 0 1 10-1.5 5 5 0 0 1 10 1.5C22 11 20 15 12 21.5z" fill="currentColor" /></symbol>
+      <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 1.5 20.5 12 12 22.5 3.5 12z" fill="currentColor" /></symbol>
+      <symbol id="s-club" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-4.3 7.5 5 5 0 1 0 3.3 7c.1 2-.6 3.8-2 5.5h6c-1.4-1.7-2.1-3.5-2-5.5a5 5 0 1 0 3.3-7A5 5 0 0 0 12 2z" fill="currentColor" /></symbol>
     </svg>
 
     <a class="skip-link" href="#main">Skip to content</a>
@@ -492,6 +496,16 @@
               <p>On my own projects, PDF Libre and GTO Libre, I build software with AI coding agents: Gemini 4 Neon for day-to-day building, and Claude Opus 5.5 for design and review. I write the plan, decide the design and review every change. On PDF Libre, a change only reaches the main branch after lint, unit tests and browser tests pass.</p>
               <h3 class="label">Off the clock</h3>
               <p>I study poker, and GTO Libre is the tool I wanted for it.</p>
+              <div class="deal" hidden>
+                <button class="deal-btn" type="button">
+                  <span class="deal-cards" aria-hidden="true">
+                    <span class="deal-card"><span class="deal-in"><span class="deal-side is-back"></span><span class="deal-side deal-side--b"></span></span></span>
+                    <span class="deal-card"><span class="deal-in"><span class="deal-side is-back"></span><span class="deal-side deal-side--b"></span></span></span>
+                  </span>
+                  <span class="label">Deal two cards</span>
+                </button>
+                <p class="deal-line" aria-live="polite"></p>
+              </div>
               <ul class="pair" role="list">
                 <li class="stat"><strong class="stat-n">2026</strong><span class="label stat-l">At Naturipe Farms since January</span></li>
                 <li class="stat"><strong class="stat-n">2024</strong><span class="label stat-l">BBA, Computer Information Systems, Western Michigan University</span></li>
