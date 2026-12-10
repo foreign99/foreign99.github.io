@@ -182,6 +182,46 @@
     }, wait);
   });
 
+  // Title block: show the date of the latest commit on GitHub, kept for the visit. The static date stays if anything fails.
+  guard(function () {
+    var el = document.getElementById("revised");
+    if (!el || !window.fetch || !window.Intl) return;
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function show(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+      if (!m) return;
+      el.setAttribute("datetime", m[1] + "-" + m[2] + "-" + m[3]);
+      el.textContent = parseInt(m[3], 10) + " " + months[parseInt(m[2], 10) - 1] + " " + m[1];
+    }
+
+    var cached = null;
+    try {
+      cached = sessionStorage.getItem("revised");
+    } catch (e) {
+      /* storage blocked: ask GitHub instead */
+    }
+    if (cached) {
+      show(cached);
+      return;
+    }
+    fetch("https://api.github.com/repos/foreign99/foreign99.github.io/commits?per_page=1")
+      .then(function (res) {
+        if (!res.ok) throw new Error("no answer");
+        return res.json();
+      })
+      .then(function (list) {
+        var iso = list[0].commit.committer.date;
+        show(iso);
+        try {
+          sessionStorage.setItem("revised", iso);
+        } catch (e) {
+          /* storage blocked: the date still shows */
+        }
+      })
+      .catch(function () {});
+  });
+
   // Copy the LinkedIn link.
   guard(function () {
     var btn = document.querySelector(".copy-btn");

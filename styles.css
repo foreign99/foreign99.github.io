@@ -2110,14 +2110,48 @@ mark {
   --cobalt-soft: #25479f;
 }
 
-.foot-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-4);
-  padding-bottom: var(--s-3);
-  border-bottom: 1px solid var(--line);
+/* title block: a drawing's corner box, with the revision letter and date */
+.titleblock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--line-ui);
+  border: 1px solid var(--line-ui);
+}
+
+.titleblock > div {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  background: var(--paper);
+  min-width: 0;
+}
+
+.titleblock dt {
   color: var(--muted);
+}
+
+.titleblock dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.titleblock > div:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48rem) {
+  .titleblock {
+    grid-template-columns: 1.4fr 1.2fr 0.6fr 1.2fr 1.2fr;
+  }
+  .titleblock > div:first-child {
+    grid-column: auto;
+  }
 }
 
 #clock {

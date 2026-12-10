@@ -30,6 +30,7 @@ Then open http://localhost:4392.
 Dates are written by hand. Nothing on the page is positioned by date.
 
 - Each visible change: add a row at the top of "What changed" (under the hero) with its date, and keep only the newest three.
+- Each visible change: bump the Rev letter and the static "Last revised" date in the footer title block. With JavaScript on, the date is replaced by the latest GitHub commit date when GitHub answers.
 - Each month: "Updated" in the footer.
 - Each January: the year in "© 2026".
 - When a role changes: the first Experience row ("to now"), the hero status line, the first "Recent work" row, the JSON-LD block in `<head>`, and the "2026 / At Naturipe Farms since January" pair in About.
