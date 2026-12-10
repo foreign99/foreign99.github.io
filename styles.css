@@ -1166,6 +1166,60 @@ mark {
   }
 }
 
+/* ---------- what changed: a dashed strip, because the page is never quite done ---------- */
+
+.changed {
+  padding-block: var(--s-6) 0;
+}
+
+.changed-box {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border: 1px dashed var(--line-ui);
+}
+
+.changed-title {
+  color: var(--muted);
+}
+
+.changed-list {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.changed-list li {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.changed-list time {
+  color: var(--cobalt);
+}
+
+.changed-list p {
+  font-size: var(--fs-small);
+  max-width: 40ch;
+}
+
+@media (min-width: 48rem) {
+  .changed-box {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: start;
+    padding: var(--s-4) var(--s-5);
+  }
+  .changed-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+  .changed-list li {
+    padding-top: var(--s-2);
+  }
+}
+
 /* ---------- experience ---------- */
 
 .note {
